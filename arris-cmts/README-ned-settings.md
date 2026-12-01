@@ -43,8 +43,7 @@
   7. developer
   8. proxy
   9. proxy-2
-  10. proxy-settings
-  11. ignore-error-messages
+  10. ignore-error-messages
   ```
 
 
@@ -417,31 +416,7 @@
       Set this to true to force host-key validation of device behind proxy.
 
 
-# 10. ned-settings arris-cmts proxy-settings
---------------------------------------------
-
-
-    - proxy-settings enable-connection <true|false> (default false)
-
-      enable proxy connection.
-
-
-    - proxy-settings address <string>
-
-
-    - proxy-settings port <string>
-
-
-    - proxy-settings user-name <string>
-
-
-    - proxy-settings password <string>
-
-
-    - proxy-settings expect-string <string>
-
-
-# 11. ned-settings arris-cmts ignore-error-messages
+# 10. ned-settings arris-cmts ignore-error-messages
 ---------------------------------------------------
 
   Add a list of valid error messages, or part of them.

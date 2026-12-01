@@ -9,7 +9,7 @@
 
 * accedian-nid
   * [README-ned-settings](accedian-nid/README-ned-settings.md)
-  * [README v4.6.5 2026-09-08](accedian-nid/README.md)
+  * [README v4.6.6 2026-11-30](accedian-nid/README.md)
 
 * accedian-skylight_rc
   * [README-ned-settings](accedian-skylight_rc/README-ned-settings.md)
@@ -43,7 +43,7 @@
 
 * arris-cmts
   * [README-ned-settings](arris-cmts/README-ned-settings.md)
-  * [README v1.11.1 2026-03-23](arris-cmts/README.md)
+  * [README v1.11.2 2026-11-30](arris-cmts/README.md)
 
 * ceragon-ip20
   * [README-ned-settings](ceragon-ip20/README-ned-settings.md)
@@ -77,7 +77,7 @@
 
 * cisco-intersight
   * [README-ned-settings](cisco-intersight/README-ned-settings.md)
-  * [README v1.0.1 2026-03-26](cisco-intersight/README.md)
+  * [README v1.0.2 2026-11-30](cisco-intersight/README.md)
 
 * cisco-ios
   * [README-ned-settings](cisco-ios/README-ned-settings.md)
@@ -116,7 +116,7 @@
 
 * cisco-staros
   * [README-ned-settings](cisco-staros/README-ned-settings.md)
-  * [README v5.59.10 2026-10-23](cisco-staros/README.md)
+  * [README v5.59.11 2026-11-30](cisco-staros/README.md)
 
 * citrix-netscaler
   * [README-ned-settings](citrix-netscaler/README-ned-settings.md)
@@ -182,7 +182,7 @@
 * huawei-vrp_nc
   * [README-ned-settings](huawei-vrp_nc/README-ned-settings.md)
   * [README-rebuild](huawei-vrp_nc/README-rebuild.md)
-  * [README v1.2.1 2026-03-26](huawei-vrp_nc/README.md)
+  * [README v1.2.2 2026-11-30](huawei-vrp_nc/README.md)
 
 * juniper-junos
   * [README v4.20.1.1 2026-10-28](juniper-junos/README.md)
@@ -229,7 +229,7 @@
 
 * rad-vx
   * [README-ned-settings](rad-vx/README-ned-settings.md)
-  * [README v1.18.19 2026-07-31](rad-vx/README.md)
+  * [README v1.18.20 2026-11-30](rad-vx/README.md)
 
 * radware-cc
   * [README-ned-settings](radware-cc/README-ned-settings.md)
@@ -249,7 +249,7 @@
 
 * redhat-openshift-k8s
   * [README-ned-settings](redhat-openshift-k8s/README-ned-settings.md)
-  * [README v1.0.2 2026-03-23](redhat-openshift-k8s/README.md)
+  * [README v1.0.3 2026-11-30](redhat-openshift-k8s/README.md)
 
 * sfr-nbe300
   * [README-ned-settings](sfr-nbe300/README-ned-settings.md)
@@ -262,7 +262,7 @@
 
 * tejas-tejnos
   * [README-ned-settings](tejas-tejnos/README-ned-settings.md)
-  * [README v1.0.0 2026-11-04](tejas-tejnos/README.md)
+  * [README v1.0.1 2026-11-30](tejas-tejnos/README.md)
 
 * tilgin-tgem
   * [README-ned-settings](tilgin-tgem/README-ned-settings.md)
