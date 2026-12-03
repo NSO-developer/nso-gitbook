@@ -38,10 +38,13 @@
   2. logger
   3. connection
   4. api
-     4.1. silent-error
-     4.2. retriable-error
-     4.3. info
-     4.4. device
+     4.1. deviceIdentifier
+     4.2. device
+     4.3. filter
+     4.4. silent-error
+     4.5. retriable-error
+     4.6. info
+     4.7. device
   5. developer
   ```
 
@@ -201,6 +204,37 @@
       soap  - soap.
 
 
+    - api web-service soap request device use-bulk-sync <true|false> (default true)
+
+      Use bulk requests for device API synchronization.
+
+
+    - api web-service soap request device bulk-sync fields <enum>
+
+      Configure which fields to be retrieved from the device API (allowed: uid, info, tags, tagsets,
+      tagsetTags, labels, deviceParams, appliedTags, appliedConfig, assignedConfig).
+
+      uid             - uid.
+
+      info            - info.
+
+      tags            - tags.
+
+      tagsets         - tagsets.
+
+      tagsetTags      - tagsetTags.
+
+      labels          - labels.
+
+      deviceParams    - deviceParams.
+
+      appliedTags     - appliedTags.
+
+      appliedConfig   - appliedConfig.
+
+      assignedConfig  - assignedConfig.
+
+
     - api request page-size <uint32> (default 50000)
 
       Page size.
@@ -225,6 +259,9 @@
     - api request retry-mechanism backoff-secs <seconds> (default 2)
 
       Configurable time duration in seconds for the backoff period between retries.
+
+
+    - api sync config actions delete device is-deletable <true|false> (default false)
 
 
     - api sync config actions commit sortable-services default disabled <true|false> (default true)
@@ -327,7 +364,43 @@
       Default Service Name.
 
 
-## 4.1. ned-settings tilgin-tgem api request error-handling silent-mechanism silent-error
+## 4.1. ned-settings tilgin-tgem api web-service soap request device bulk-sync deviceIdentifiers deviceIdentifier
+-----------------------------------------------------------------------------------------------------------------
+
+    - api web-service soap request device bulk-sync deviceIdentifiers deviceIdentifier <idx> <oui> <serialNumber>
+
+      - idx <uint32>
+
+      - oui <string>
+
+      - serialNumber <string>
+
+
+## 4.2. ned-settings tilgin-tgem api web-service soap request device bulk-sync devices device
+---------------------------------------------------------------------------------------------
+
+    - api web-service soap request device bulk-sync devices device <idx> <uid>
+
+      - idx <uint32>
+
+      - uid <string>
+
+        Device UID.
+
+
+## 4.3. ned-settings tilgin-tgem api web-service soap request device bulk-sync filters filter
+---------------------------------------------------------------------------------------------
+
+    - api web-service soap request device bulk-sync filters filter <idx> <value>
+
+      - idx <uint32>
+
+      - value <string>
+
+        Filter value to be used for bulk requests.
+
+
+## 4.4. ned-settings tilgin-tgem api request error-handling silent-mechanism silent-error
 -----------------------------------------------------------------------------------------
 
     - api request error-handling silent-mechanism silent-error <idx> <message>
@@ -339,7 +412,7 @@
         Failed request error message to match for not throwing an exception.
 
 
-## 4.2. ned-settings tilgin-tgem api request retry-mechanism retriable-error
+## 4.5. ned-settings tilgin-tgem api request retry-mechanism retriable-error
 ----------------------------------------------------------------------------
 
     - api request retry-mechanism retriable-error <idx> <message>
@@ -351,7 +424,7 @@
         Error message to match for retrying the request.
 
 
-## 4.3. ned-settings tilgin-tgem api sync devices info
+## 4.6. ned-settings tilgin-tgem api sync devices info
 ------------------------------------------------------
 
   Configure which Device info to be retrieved from the API.
@@ -371,7 +444,7 @@
       - enabled <true|false> (default false)
 
 
-## 4.4. ned-settings tilgin-tgem api owner of device
+## 4.7. ned-settings tilgin-tgem api owner of device
 ----------------------------------------------------
 
     - api owner of device <uid> <is>

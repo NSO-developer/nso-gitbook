@@ -95,12 +95,12 @@
 * cisco-iosxr_gnmi
   * [README-ned-settings](cisco-iosxr_gnmi/README-ned-settings.md)
   * [README-rebuild](cisco-iosxr_gnmi/README-rebuild.md)
-  * [README v1.1.16 2026-11-12](cisco-iosxr_gnmi/README.md)
+  * [README v1.1.16.1 2026-12-02](cisco-iosxr_gnmi/README.md)
 
 * cisco-iosxr_nc
   * [README-ned-settings](cisco-iosxr_nc/README-ned-settings.md)
   * [README-rebuild](cisco-iosxr_nc/README-rebuild.md)
-  * [README v1.1.6 2026-11-24](cisco-iosxr_nc/README.md)
+  * [README v1.1.7 2026-12-02](cisco-iosxr_nc/README.md)
 
 * cisco-iosxr_netconf
   * [README v26.2.1 2026-10-14](cisco-iosxr_netconf/README.md)
@@ -112,7 +112,7 @@
 * cisco-nx_nc
   * [README-ned-settings](cisco-nx_nc/README-ned-settings.md)
   * [README-rebuild](cisco-nx_nc/README-rebuild.md)
-  * [README v1.0.0 2026-11-02](cisco-nx_nc/README.md)
+  * [README v1.0.1 2026-12-02](cisco-nx_nc/README.md)
 
 * cisco-staros
   * [README-ned-settings](cisco-staros/README-ned-settings.md)

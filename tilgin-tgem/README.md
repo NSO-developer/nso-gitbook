@@ -345,7 +345,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings tilgin-tgem logger \
+     admin@ncs(config)# devices global-settings ned-settings tilgin-tgem logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -581,6 +581,5 @@ admin@ncs(config)# commit
   ```
   admin@ncs# packages reload
   ```
-
 
 
