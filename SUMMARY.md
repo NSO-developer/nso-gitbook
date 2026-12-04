@@ -81,7 +81,7 @@
 
 * cisco-ios
   * [README-ned-settings](cisco-ios/README-ned-settings.md)
-  * [README v6.116.5 2026-11-26](cisco-ios/README.md)
+  * [README v6.116.6 2026-12-03](cisco-ios/README.md)
 
 * cisco-iosxe_nc
   * [README-ned-settings](cisco-iosxe_nc/README-ned-settings.md)
@@ -90,7 +90,7 @@
 
 * cisco-iosxr
   * [README-ned-settings](cisco-iosxr/README-ned-settings.md)
-  * [README v7.77.16 2026-11-21](cisco-iosxr/README.md)
+  * [README v7.77.17 2026-12-03](cisco-iosxr/README.md)
 
 * cisco-iosxr_gnmi
   * [README-ned-settings](cisco-iosxr_gnmi/README-ned-settings.md)
@@ -177,7 +177,7 @@
 
 * huawei-vrp
   * [README-ned-settings](huawei-vrp/README-ned-settings.md)
-  * [README v6.88.5 2026-11-26](huawei-vrp/README.md)
+  * [README v6.89 2026-12-03](huawei-vrp/README.md)
 
 * huawei-vrp_nc
   * [README-ned-settings](huawei-vrp_nc/README-ned-settings.md)
@@ -225,7 +225,7 @@
 
 * paloalto-panos_cli
   * [README-ned-settings](paloalto-panos_cli/README-ned-settings.md)
-  * [README v4.12.3 2026-11-06](paloalto-panos_cli/README.md)
+  * [README v4.12.4 2026-12-03](paloalto-panos_cli/README.md)
 
 * rad-vx
   * [README-ned-settings](rad-vx/README-ned-settings.md)

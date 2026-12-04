@@ -803,7 +803,8 @@
 
     - api strict-interface-name <true|false> (default false)
 
-      Enable strict interface name checking to avoid config diff when device auto-corrects.
+      Enable strict interface name checking in router config to avoid config diff when device
+      auto-corrects.
 
 
     - api snmp-server-enable-all-traps <int32> (default 0)
