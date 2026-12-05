@@ -116,7 +116,7 @@
 
 * cisco-staros
   * [README-ned-settings](cisco-staros/README-ned-settings.md)
-  * [README v5.59.11 2026-11-30](cisco-staros/README.md)
+  * [README v5.59.12 2026-12-04](cisco-staros/README.md)
 
 * citrix-netscaler
   * [README-ned-settings](citrix-netscaler/README-ned-settings.md)
@@ -185,7 +185,7 @@
   * [README v1.2.2 2026-11-30](huawei-vrp_nc/README.md)
 
 * juniper-junos
-  * [README v4.20.1.1 2026-10-28](juniper-junos/README.md)
+  * [README v4.20.2 2026-12-04](juniper-junos/README.md)
 
 * juniper-junos_nc
   * [README-ned-settings](juniper-junos_nc/README-ned-settings.md)
@@ -217,7 +217,7 @@
 
 * openstack-cos
   * [README-ned-settings](openstack-cos/README-ned-settings.md)
-  * [README v4.2.36 2026-03-26](openstack-cos/README.md)
+  * [README v4.2.37 2026-12-04](openstack-cos/README.md)
 
 * overture-1400
   * [README-ned-settings](overture-1400/README-ned-settings.md)
