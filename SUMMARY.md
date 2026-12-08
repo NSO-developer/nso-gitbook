@@ -190,7 +190,7 @@
 * juniper-junos_nc
   * [README-ned-settings](juniper-junos_nc/README-ned-settings.md)
   * [README-rebuild](juniper-junos_nc/README-rebuild.md)
-  * [README v1.1.37 2026-11-12](juniper-junos_nc/README.md)
+  * [README v1.1.38 2026-12-07](juniper-junos_nc/README.md)
 
 * mrv-masteros
   * [README-ned-settings](mrv-masteros/README-ned-settings.md)
@@ -266,7 +266,7 @@
 
 * tilgin-tgem
   * [README-ned-settings](tilgin-tgem/README-ned-settings.md)
-  * [README v1.0.5 2026-11-12](tilgin-tgem/README.md)
+  * [README v1.0.6 2026-12-07](tilgin-tgem/README.md)
 
 * vecima-rpd
   * [README-ned-settings](vecima-rpd/README-ned-settings.md)

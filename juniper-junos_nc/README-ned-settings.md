@@ -318,6 +318,17 @@
       annotations to NSO format.
 
 
+    - transaction enable-activate-deactivate <true|false> (default false)
+
+      When enabled, the NED supports the NSO activate and deactivate
+      commands for Junos configuration nodes. Deactivated nodes remain
+      in the configuration but have no operational effect.
+
+      This feature requires an NSO version that can pass these operations
+      to the NED. For earlier versions, use the internal RPCs described
+      in README.md.
+
+
 ## 2.1. ned-settings juniper-junos_nc transaction ignore-rpc-errors
 -------------------------------------------------------------------
 

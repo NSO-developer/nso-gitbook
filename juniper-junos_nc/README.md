@@ -446,7 +446,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings juniper-junos_nc logger \
+     admin@ncs(config)# devices global-settings ned-settings juniper-junos_nc logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -561,6 +561,15 @@ admin@ncs(config)# commit
 
 # 5. Built in RPC actions
 ---------------------------------
+
+  The RPCs listed below are NED internal RPCs, built into the NED itself. The
+  device YANG models that the NED is built with may define additional device RPCs,
+  which are also available under /devices/device/rpc. To list all RPCs available
+  for a device, use the NSO CLI:
+
+  ```
+  # devices device dev-1 rpc ?
+  ```
 
   ## 5.1. rpc activate
   --------------------
