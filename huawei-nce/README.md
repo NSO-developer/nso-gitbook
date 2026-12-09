@@ -433,7 +433,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings huawei-nce logger \
+     admin@ncs(config)# devices global-settings ned-settings huawei-nce logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -879,8 +879,6 @@ admin@ncs(config)# commit
   ```
   admin@ncs# packages reload
   ```
-
-
 
 
 # 10. IP-services-feature
@@ -1340,6 +1338,30 @@ The user can disable the `getTransID` computation and can keep the partial sync 
   admin@ncs(config-device-dev-1)# commit
   Commit complete.
 ```
+
+The NED also supports partial sync-from for individual `vpn-node` and `endpoint` entries in an `l3vpn-svc`.
+
+Examples:
+
+1. Get a specific `vpn-node` entry for an L3VPN service.
+
+   ```
+   admin@ncs(config-l3vpn-svc-01c2fecb-d6e7-516c-9801-5793fab31111)# top devices partial-sync-from path [ /devices/device[name=dev-1]/config/top/l3vpn-svc[vpn-id=01c2fecb-d6e7-516c-9801-5793fab31111]/vpn-nodes/vpn-node[vpn-node-id=5c36263a-f795-5f67-a023-f9dabb1f2222] ]
+   sync-result {
+       device dev-1
+       result true
+   }
+   ```
+
+2. Get a specific `endpoint` entry for an L3VPN service.
+
+   ```
+   admin@ncs(config-l3vpn-svc-01c2fecb-d6e7-516c-9801-5793fab31111)# top devices partial-sync-from path [ /devices/device[name=dev-1]/config/top/l3vpn-svc[vpn-id=01c2fecb-d6e7-516c-9801-5793fab31111]/endpoints/endpoint[endpoint-id=f4183f83-959d-553f-a85a-5ff49c99e2222] ]
+   sync-result {
+       device dev-1
+       result true
+   }
+   ```
 
 ## 10.6 Interface management feature
 -----------------------------------

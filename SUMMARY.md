@@ -132,7 +132,7 @@
 
 * ericsson-enm
   * [README-ned-settings](ericsson-enm/README-ned-settings.md)
-  * [README v1.2 2026-07-14](ericsson-enm/README.md)
+  * [README v1.2.1 2026-12-08](ericsson-enm/README.md)
 
 * ericsson-minilink6352
   * [README-ned-settings](ericsson-minilink6352/README-ned-settings.md)
@@ -173,7 +173,7 @@
 
 * huawei-nce
   * [README-ned-settings](huawei-nce/README-ned-settings.md)
-  * [README v1.0.37 2026-08-19](huawei-nce/README.md)
+  * [README v1.0.38 2026-12-08](huawei-nce/README.md)
 
 * huawei-vrp
   * [README-ned-settings](huawei-vrp/README-ned-settings.md)
