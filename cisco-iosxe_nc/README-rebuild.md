@@ -25,7 +25,7 @@
     7.3 Fixes Listed by YANG File Paths
     7.4 Other Fixes
   8. Advanced: Repairing Third-Party YANG Modules
-    8.1 Types of YANG Related Issues
+    8.1 Types of YANG-Related Issues
     8.2 Compile-time Issues
     8.3 Run-time Issues
   9. Advanced: Customizing Third-Party YANG Schemas
@@ -39,7 +39,7 @@
     10.4 Solving Issues Related to the NSO Brownfield Feature
   11. Advanced: How to Determine When a NED Upgrade is Required
     11.1 Example
-    11.2 Analysing the Incompatibilities
+    11.2 Analyzing the Incompatibilities
     11.3 Suppressing Alarms for YANG Revision Mismatches
 ```
 
@@ -57,13 +57,15 @@ This NED provides an optional built-in tool to simplify the download of device m
 
 Alternatively, you can download the models manually, as described in chapter **4**.
 
+**Important.** Extract the NED package from its tarball into a directory tree before installing it. Direct installation from the tarball is unsupported because the NED must be rebuilt from the extracted files.
+
 Before using the downloader tool, ensure that the NED package (without device models) is properly configured in a running NSO environment. Complete the steps outlined in Chapters **1.1** through **1.3** of the [README.md](README.md) before proceeding.
 
 ## 1.2 Using the Built-in Tool for Simple YANG Download
 
 The downloader tool is implemented as an NSO RPC, which can be invoked, for example, from the NSO CLI.
 
-When executed, the tool causes the NED to automatically connect to the target device to download the necessary YANG models. During this process, the NED requests the device to provide a list of supported models by probing its capabilities.
+When executed, the tool causes the NED to automatically connect to the target device to download the necessary YANG models. During this process, the NED requests a list of supported models by probing the device's capabilities.
 
 This list serves as the basis for downloading the models. Additionally, the tool scans each downloaded YANG file for further dependencies specified by import or include statements and attempts to download all such dependent YANG files as well.
 
@@ -89,7 +91,7 @@ This list serves as the basis for downloading the models. Additionally, the tool
 
 For more advanced options when using the downloader tool, see Chapter **3**.
 
-Chapter **5** ("rpc get-modules") of the [README.md](README.md) provides more details about the downloader tool, including a complete list of available command line arguments.
+Chapter **5** ("rpc get-modules") of the [README.md](README.md) provides more details about the downloader tool, including a complete list of available command-line arguments.
 
 ## 1.3 Rebuild the NED With the Downloaded YANG Models
 The NED must be rebuilt after the device models have been successfully downloaded and stored.
@@ -124,7 +126,7 @@ admin@ncs# devices device dev-1 rpc rpc-rebuild-package rebuild-package
 - **profile**: Applies a specified build profile during the rebuild process.
 - **ned-id**: Parameters for customizing the NED ID. For more information, see Chapter **5**.
 - **create-namespace-files:** Builds Python and Java namespace files representing the nodes in the rebuilt schema.
-- **compilation-workers:**  Enable parallel compilation of third-party YANG files to improve performance. **Note:** This option requires NSO 6.8 or later and has no effect on earlier versions.
+- **compilation-workers:** Enables parallel compilation of third-party YANG files to improve performance. **Note:** This option requires NSO 6.8 or later and has no effect on earlier versions.
 
 
 
@@ -202,7 +204,7 @@ If you have rebuilt the NED with downloaded YANG files and a custom ned-id, the 
    admin@ncs# devices device dev-1 rpc rpc-clean-package clean-package
    ```
 
-2. Rebuild NED package without any additional arguments. This will reset the NED-ID to its original initial state:
+2. Rebuild the NED package without any additional arguments to restore the original NED-ID.
 
    ```
    admin@ncs# devices device dev-1 rpc rpc-rebuild-package rebuild-package
@@ -221,7 +223,7 @@ If you have rebuilt the NED with downloaded YANG files and a custom ned-id, the 
 
 Using a pre-configured download profile is the easiest way to download device YANG models.
 
-If this approach is not suitable, the downloader tool offers several additional arguments for customizing the download-for example, by limiting the scope of the YANG models to be downloaded.
+If this approach is not suitable, the downloader tool offers several additional arguments for customizing the download. For example, you can limit the scope of the YANG models to be downloaded.
 
 ## 3.1 Creating a Custom Download
 
@@ -274,7 +276,7 @@ When YANG models have been downloaded manually, all files must be copied into th
 
 **Note:**
 
-YANG files named in the format `<module name>@<date revision>.`yang must be renamed to `<module name>.yang`. This is due to a limitation in the current NED make system.
+YANG files named in the format `<module name>@<date revision>.yang` must be renamed to `<module name>.yang` due to a limitation in the current NED make system.
 
 This manual procedure is equivalent to using the downloader tool with a path to a local directory as the remote source. For more information, see Chapter **5** ("rpc get-modules") in the [README.md](README.md).
 
@@ -325,7 +327,7 @@ The default NED-ID is: `cisco-iosxe_nc-gen-1.0`
 
 ## 5.1 Rebuilding With a Custom NED-ID
 
-Follow these steps to build each variant of the cisco-iosxe_nc NED iteratively, one at a time:
+Follow these steps to build each variant of the cisco-iosxe_nc NED:
 
 1. Follow the instructions in sections **1.1** to **1.3** of [README.md](README.md) to unpack the NED and set up the device instance. Ensure a unique directory is selected, update the `$NED_ROOT_DIR` environment variable accordingly, and configure the device instance.
 
@@ -333,7 +335,7 @@ Follow these steps to build each variant of the cisco-iosxe_nc NED iteratively, 
 
 3. Follow the instructions in section **1.3** to rebuild the NED using one of the following alternatives:
 
-   
+
 
 **Alternative 1: Use the built-in RPC to rebuild with custom NED-ID arguments**
 
@@ -375,7 +377,7 @@ Two examples targeting device version 21.6:
 
 
 
-4. Follow the instructions in section **1.4** to reload the NED package. The rebuilt package will now use the NED-ID:  
+4. Follow the instructions in section **1.4** to reload the NED package. The rebuilt package will now use the NED-ID:
    `cisco-iosxe_nc<NED_ID_SUFFIX>-gen-<NED_ID_MAJOR>.<NED_ID_MINOR>`
 
    **Important side effects when changing the NED-ID:**
@@ -395,7 +397,7 @@ When managing multiple firmware versions of the same device type, each version u
 
 In many cases, the YANG schemas differ only slightly between consecutive firmware releases. NSO 6.6 and later includes a **schema de-duplication** feature that avoids duplicating identical schema trees across multiple loaded NED packages, significantly reducing NSO memory (RAM) consumption.
 
-To enable schema de-duplication, NSO requires the base prefix of the NED-ID to match exactly across packages (i.e., the substring before `-gen-` must be identical). 
+To enable schema de-duplication, NSO requires the base prefix of the NED-ID to match exactly across packages (i.e., the substring before `-gen-` must be identical).
 
 **Recommendations for Schema De-duplication:**
 * **Preferred approach:** Differentiate your packages using only `major` and `minor` (e.g., `cisco-iosxe_nc-gen-21.6` and `cisco-iosxe_nc-gen-22.4`). This keeps the base prefix identical across all versions.
@@ -437,7 +439,7 @@ The 3PY NED rebuild framework includes two preset features designed for CI/CD pi
 
 ## 6.1 The Rebuild Cache
 
-When a rebuild is executed (either via GNU make or the built-in NSO RPC), the active build configuration is automatically written to:`$NED_ROOT_DIR/src/.ned-make-settings-cache`
+When a rebuild is executed (either via GNU make or the built-in NSO RPC), the active build configuration is automatically written to `$NED_ROOT_DIR/src/.ned-make-settings-cache`.
 
 ### Cached Settings
 
@@ -451,6 +453,7 @@ The settings cache preserves most build customization variables, including NED-I
 
    ```bash
    make clean all NED_ID_SUFFIX=-foo NED_ID_MAJOR=2 NED_ID_MINOR=17
+   ```
 
 1. **Inspect the Cache (Optional):** Check `$NED_ROOT_DIR/src/.ned-make-settings-cache`:
 
@@ -556,7 +559,7 @@ The following variables can be configured in a preset file or preserved in the c
 
   - `YANG_EXTRA_DEVIATION_FILE`: Path to a pre-generated YANG deviation file implementing the auto-config filter.
 
-  
+
 
 ## 6.3 Using the Cache to Generate a Preset File
 
@@ -629,7 +632,7 @@ There is also a do-it-yourself option for advanced users who have a strong under
 
 
 
-## 8.1 Types of YANG Related Issues
+## 8.1 Types of YANG-Related Issues
 
 When preparing YANG modules for use with NSO, issues can generally be classified as either compile-time or run-time.
 
@@ -732,7 +735,7 @@ This approach allows you to track and verify all changes made to the YANG files 
 
 ### inline-type
 
-Applicable for leafs of type `leafref`. The tool looks up the type of the referred leaf and inlines the same type on the referee. This is especially useful for resolving issues related to leafrefs.
+Applies to leaves of type `leafref`. The tool looks up the type of the referenced leaf and inlines it in the leaf that refers to it. This is especially useful for resolving issues related to leafrefs.
 
 **Syntax:**
 
@@ -1045,13 +1048,13 @@ These namespaces appear in the device's running configuration and in the configu
 $ ncs_cli -C -u admin
 admin@ncs# config
 Entering configuration mode terminal
-admin@ncs(config)# devices device xrv9k-gnmi-1 config oc-if:interfaces interface GigabitEthernet0/0/0/0 config description TEST
+admin@ncs(config)# devices device dev-1 config oc-if:interfaces interface GigabitEthernet0/0/0/0 config description TEST
 admin@ncs(config-interface-GigabitEthernet0/0/0/0)# commit dry-run outformat xml
 result-xml {
     local-node {
         data <devices xmlns="http://tail-f.com/ns/ncs">
                <device>
-                 <name>xrv9k-gnmi-1</name>
+                 <name>dev-1</name>
                  <config>
                    <interfaces xmlns="http://openconfig.net/yang/interfaces">
                      <interface>
@@ -1232,7 +1235,7 @@ This approach allows for much finer granularity in schema customization compared
 
 ### 9.2.1 How it Works
 
-When trimming nodes using the *schypp* based trimmer tool, the process works as follows:
+When trimming nodes using the *schypp*-based trimmer tool, the process works as follows:
 
 - It removes the specified nodes from the schema, and generates new patched versions of the YANG files.
 - The trimmer tool automatically generates additional comments in the patched YANG files indicating which nodes have been trimmed and the reasons for their removal.
@@ -1271,7 +1274,7 @@ module trim-schema {
 
 Assume the nodes identified with the schema paths */conf:top/a* and */conf:top/c* shall be trimmed.
 
-Then the resulting patched YANG file will look like below:
+The resulting patched YANG file is shown below.
 
 ```
 module trim-schema {
@@ -1591,7 +1594,7 @@ Consider three YANG modules:
 
 - Base module (*trim-schema*) defines a grouping ab with leaves a and b, a container top using ab, and a list sublist also using ab. It has a leaf active of type leafref pointing to ../sublist/a.
 - Augment module (*trim-schema-test-aug*) augments */conf:top/conf:sublist* with a grouping *extra* containing leaves *x* and *y*.
-- Deviation module (*trim-schema-test-dev*) deviates leaf *b* in */conf:top/conf:sublis*t to replace its type.
+- Deviation module (*trim-schema-test-dev*) deviates leaf *b* in */conf:top/conf:sublist* to replace its type.
 
 ```
 module trim-schema {
@@ -1775,7 +1778,7 @@ Example:
 devices device dev-1 rpc rpc-rebuild-package rebuild-package filter { trim-schema { nodes [ /conf:top/conf:sublist /conf:top/conf:c] } }
 ```
 
-See chapter **8.2.3** on how to find out the full schema path for a any node in the schema.
+See chapter **8.2.3** for how to find the full schema path for any node.
 
 
 
@@ -1831,16 +1834,18 @@ To create a customized list of nodes to trim, use the *show-loaded-schema* tool 
   devices device dev-1 rpc rpc-show-loaded-schema show-loaded-schema scope used output { file /tmp/all-used }
   ```
 
-  An alternative is to use the standard *show running-config* command like below:
+  You can also use the standard *show running-config* command shown below.
 
   ```
   show running-config devices device dev-1 config | display xpath
   ```
 
-  The output of this command displays instance xpaths, which differ from schema paths. To obtain the schema paths, you must perform the following extractions:
+  The output of this command displays instance XPath expressions. Follow these steps to convert them to schema paths.
 
-  - Remove the preceding path /ncs:devices/device['dev-1']/config from each xpath of interest.
-  - Eliminate all xpath predicates, meaning everything enclosed within and including the square brackets []To list all unused nodes:
+  - Remove the prefix `/ncs:devices/device['dev-1']/config` from each XPath expression of interest.
+  - Remove all XPath predicates, including their square brackets.
+
+- To list all unused nodes:
 
   ```
   devices device dev-1 rpc rpc-show-loaded-schema show-loaded-schema scope unused output { file /tmp/all-unused }
@@ -1963,7 +1968,7 @@ NSO maintains its own Configuration Database (CDB) as the source of truth, so an
 Devices exhibiting auto-config behavior are very common. There are basically three main strategies to handle this in NSO:
 
 1. **Ignore the auto-config artifacts:** Accept that out-of-sync states may occur if they are not critical for the use case.
-2. **Adapt the services:** Modify service logic to explicitly configure the auto-configured nodes s (e.g., A + B). This keeps NSO in sync but can be complex. It may also cause issues for example during rollback if the device does not handle explicit deletion of auto-config nodes well.
+2. **Adapt the services:** Modify service logic to explicitly configure the auto-configured nodes (e.g., A + B). This keeps NSO in sync but can be complex. It may also cause issues during rollback if the device does not handle explicit deletion of auto-config nodes well.
 3. **Remove auto-configured nodes from the schema:** This approach removes the auto-configured nodes from NSO's schema so that NSO is unaware of them, preventing out-of-sync issues caused by these nodes.
 
 Auto-config filtering focuses on this third option to improve synchronization by filtering out device-generated configuration artifacts.
@@ -1977,7 +1982,7 @@ The auto-config filtering in NSO works by identifying nodes that get auto-config
 - The **before snapshot** is taken immediately after the intended configuration has been committed on the device. It reflects the configuration that NSO intended to set.
 - The **after snapshot** is taken after a subsequent sync-from operation. It reflects both the intended configuration and any additional auto-configured nodes the device has applied.
 
-By comparing these two snapshots, auto-config filter generates a diff that corresponds to the auto-configured configuration. The filter then uses this diff to generate an extra YANG deviation file. In this file, all auto-configured nodes are tagged with a *not-supported* statement, effectively removing them from the schema once loaded into NSO.
+By comparing these two snapshots, the auto-config filter generates a diff that shows which configuration the device added. The filter then uses this diff to generate an extra YANG deviation file. In this file, all auto-configured nodes are tagged with a *not-supported* statement, effectively removing them from the schema once loaded into NSO.
 
 For example, the deviation file may look like this:
 
@@ -2077,7 +2082,7 @@ Now, save the current running configuration to the file: `/tmp/auto-config/befor
 admin@ncs# show running-config devices device dev-1 config | display xml | save overwrite /tmp/auto-config/before.xml
 ```
 
-Optionally, you can perform a compare-config at this stage. This action should generate a diff, indicating that the device indeed has automatically configured certain elements..
+Optionally, you can perform a compare-config at this stage. The resulting diff should show which elements the device configured automatically.
 
 ```
 admin@ncs# devices device dev-1 compare-config
@@ -2219,7 +2224,7 @@ Currently, the NSO YANG compiler (`yanger`) does not provide a built-in method t
 
 1. **Check for deprecated/obsolete nodes:**
 
-   First, verify whether the schema contains any nodes with these statuses. The following example command counts all nodes with a status of deprecated or obsolete
+   First, verify whether the schema contains any nodes with these statuses. The following example command counts all nodes with a status of deprecated or obsolete.
 
    ```
    admin@ncs# devices device dev-1 rpc rpc-show-loaded-schema show-loaded-schema with-status [ deprecated obsolete ] count
@@ -2264,7 +2269,7 @@ Command executed in 2545.09 sec
 
 When this kind of unresponsiveness occurs, it is often due to NSO having to evaluate poorly designed xpath expressions.
 
-In this case, even the "no operation" during an open transaction took an unacceptably long time, suggesting that xpath calculations were involved-likely due to inefficient `when` statements. NSO verifies when expressions every time changes are made in an open transaction.
+In this case, even the "no operation" during an open transaction took an unacceptably long time, suggesting that XPath calculations were involved, likely due to inefficient `when` statements. NSO verifies `when` expressions every time changes are made in an open transaction.
 
 During the commit phase, NSO performs even more thorough verification of all dependencies, including all `must`, `when`, and `leafref` statements.
 
@@ -2308,7 +2313,7 @@ Here is a process to identify problematic xpath expressions when performance iss
    admin@ncs#
    ```
 
-   This command will take considerable longer time to finish this time, due to the xpath tracing.
+   This command will take considerably longer to finish with XPath tracing enabled.
 
 
 
@@ -2319,7 +2324,7 @@ Here is a process to identify problematic xpath expressions when performance iss
    To simplify analysis, a new tool is included in the third-party YANG NED toolbox, the `xpath-trace-analyzer`:
 
    ```
-    devices device dev-0 rpc rpc-xpath-trace-analyzer xpath-trace-analyzer
+    devices device dev-1 rpc rpc-xpath-trace-analyzer xpath-trace-analyzer
    ```
 
 
@@ -2332,10 +2337,10 @@ Here is a process to identify problematic xpath expressions when performance iss
 
 
 
-   Execute it like below:
+   Run the following command.
 
    ```
-   admin@ncs# devices device dev-0 rpc rpc-xpath-trace-analyzer xpath-trace-analyzer number-of-entries 5
+   admin@ncs# devices device dev-1 rpc rpc-xpath-trace-analyzer xpath-trace-analyzer number-of-entries 5
    ```
 
 
@@ -2450,7 +2455,7 @@ Here is a process to identify problematic xpath expressions when performance iss
 
 
 
-   This will output the information we are interrested in:
+   The command produces the following output.
 
    ```
    /ifm:ifm/interfaces/interface/vrrp:vrrp/backup-groups/arpsend-simple
@@ -2494,7 +2499,7 @@ Here is a process to identify problematic xpath expressions when performance iss
 7. **Rebuild the NED package and reload it**:
 
    ```
-   admin@ncs# devices device dev-0 rpc rpc-rebuild-package rebuild-package
+   admin@ncs# devices device dev-1 rpc rpc-rebuild-package rebuild-package
    admin@ncs# packages reload
    ```
 
@@ -2510,7 +2515,7 @@ Here is a process to identify problematic xpath expressions when performance iss
 
 Absolute paths in xpath expressions can easily expand the scope of verification in unintended ways.
 
-In the examples above, all the absolute paths reference the interfaces section of the schema-specifically, the node `/ifm:ifm/ifm:interfaces/ifm:interface`, which represents a list of interfaces.
+In the examples above, all the absolute paths reference `/ifm:ifm/ifm:interfaces/ifm:interface`, which represents a list of interfaces.
 
 Since these expressions do not specify a particular interface (for example, by using xpath predicates), NSO must evaluate the condition against every interface instance in the list. The more interfaces that are configured, the longer the evaluation takes. In this specific case, there were about 750 interfaces configured, resulting in significant performance degradation.
 
@@ -2682,7 +2687,7 @@ admin@ncs(config)# commit confirm-network-state
 Aborted: External error in the NED implementation for device nokia-sros-1: RPC error: error unknown-element: MINOR: MGMT_CORE #2201: Unknown element (error-path: /a:configure/a:service/a:test-oam/a:service-activation-testhead)
 ```
 
-The commit failed, and the device reported an error related to a seemingly unrelated node: `service-activation-testhead.`
+The commit failed, and the device reported an error related to the seemingly unrelated `service-activation-testhead` node.
 
 
 
@@ -2848,7 +2853,7 @@ However, after a firmware upgrade - even if the YANG models have changed - it ma
 
 - Are the changed elements within those YANG modules populated in the CDB and/or referenced by services running in NSO?
 
-  
+
 
 If the answer to both questions is "no", there is a good chance that the current NED will continue to work with the upgraded device without requiring further changes.
 
@@ -2872,10 +2877,10 @@ This example uses the YANG models for Cisco IOS XR. Initially, the NED package i
 
 ```
 admin@ncs# devices device dev-1 rpc rpc-clean-package clean-package
-admin@ncs# devices device dev-1 rpc rpc-get-modules get-modules profile native-um  
+admin@ncs# devices device dev-1 rpc rpc-get-modules get-modules profile native-um
 ```
 
-The new YANG files are now stored in the `src/yang` directory of the NED packages in NSO. Importantly, this action does not affect the currently loaded NED schema in NSO.
+The new YANG files are now stored in the `src/yang` directory of the NED package in NSO. The currently loaded schema stays in use.
 
 
 
@@ -2943,7 +2948,7 @@ Therefore, the initial result is **INCOMPATIBLE**. To reach a definitive conclus
 
 
 
-The tool also supports an additional argument, `details`. When this argument is provided, the output includes a comprehensive list of all detected changes-not only those affecting the CDB data. 
+The tool also supports an additional argument, `details`, which lists all detected schema changes.
 
 For example:
 
@@ -2985,28 +2990,28 @@ BACKWARDS COMPATIBLE CHANGES:
    change: range changed from "0..4" to "0..3"
 ```
 
-This detailed report helps identify all schema changes, distinguishing between backwards compatible and incompatible modifications. 
+This detailed report helps identify all schema changes, distinguishing between backwards compatible and incompatible modifications.
 
 
 
-## 11.2 Analysing the Incompatibilities
+## 11.2 Analyzing the Incompatibilities
 
 The tool can identify nodes that are potentially incompatible. However, whether these nodes are truly incompatible depends on the specific use case. Each situation should be evaluated individually.
 
 The list below provides general guidance on how to analyze different types of incompatibilities:
 
-- **Structural changes:** The schema structure has changed, for example a node that is a `leaf` in the loaded schema is a `container` the new schema. These changes are typically always backwards incompatible.
+- **Structural changes:** The schema structure has changed. For example, a node that is a `leaf` in the loaded schema may be a `container` in the new schema. These changes are typically backward incompatible.
   A rebuild of the NED is required.
-- **Data type:** The data type of a node has changed. 
-  Some type changes are compatible, such as widening integer types or introducing unions. If a node type is replaced with a leafref pointing to the same type, it may also be compatible.Most type changes are however not backwards compatible.
+- **Data type:** The data type of a node has changed.
+  Some type changes are compatible, such as widening integer types or introducing unions. If a node type is replaced with a leafref pointing to the same type, it may also be compatible. Most type changes, however, are backward incompatible.
   A rebuild of the NED is recommended.
-- **Configurability:** The node´s configuration state has changed from either `config true`to  `config false`or vice versa.
+- **Configurability:** The node's configuration state has changed from `config true` to `config false` or vice versa.
   Nodes changing from config true to config false will no longer be configurable, making the change backwards incompatible.
-- **Must, when and pattern expressions:** The tool detects changes in `must`, `when`, and `pattern` expressions, but does not deeply analyze the nature of these changes. Manual review is necessary..
-  As a rule of thumb, if the new expression is more relaxed than the old one, it is likely to be backwards compatible
+- **Must, when and pattern expressions:** The tool detects changes in `must`, `when`, and `pattern` expressions. Review these changes manually.
+  As a rule of thumb, if the new expression is more relaxed than the old one, it is likely to be backwards compatible.
 - **Ranges and lengths**: Changes to ranges or lengths are generally backwards compatible if the new range is wider than the old one. If the new range is narrower, it is important to analyze which values services are using during configuration. As long as the values are within the new range or length, compatibility is maintained.
 - **Mandatory:** If the `mandatory` attribute changes from `true` to `false`, the change is backwards compatible. Otherwise, it is not.
-- **Default values:** Introducing new default values may be backwards compatible. However, removed or changed default values are not. In all cases, default value changes can lead to out-of-sync issues unless the NED is rebuilt with the new schema.  
+- **Default values:** Introducing new default values may be backwards compatible. However, removed or changed default values are not. In all cases, default value changes can lead to out-of-sync issues unless the NED is rebuilt with the new schema.
 - **Min-elements and max-elements:** Changes to `min-elements` or `max-elements` are usually backwards compatible if the new range is wider. If the range is narrower, you must analyze the values used by services during configuration. As long as the values comply with the new minimum or maximum requirements, compatibility is preserved.
 
 
@@ -3022,10 +3027,19 @@ When using a NED with older revisions on an upgraded device, NSO will likely gen
 
 To prevent these alarms, you can configure the NED to suppress reporting YANG revisions to NSO during device interactions.
 
-Configure the following NED setting to make the NED ignore the YANG revisions reported by the device:
+Configure the following NED setting to make the NED ignore the YANG revisions reported by the device.
+
+For NETCONF NEDs:
 
 ```
-# devices device simul-1 ned-settings nokia-sros_nc connection capabilities strict-model-revision-check false 
-# commit
+admin@ncs(config)# devices device dev-1 ned-settings cisco-iosxe_nc connection capabilities strict-model-revision-check false
+admin@ncs(config)# commit
+```
+
+For RESTCONF and gNMI NEDs:
+
+```
+admin@ncs(config)# devices device dev-1 ned-settings cisco-iosxe_nc general capabilities strict-model-revision-check false
+admin@ncs(config)# commit
 ```
 

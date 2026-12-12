@@ -39,7 +39,7 @@
 
 * arista-dcs
   * [README-ned-settings](arista-dcs/README-ned-settings.md)
-  * [README v5.35.6 2026-11-27](arista-dcs/README.md)
+  * [README v5.35.7 2026-12-11](arista-dcs/README.md)
 
 * arris-cmts
   * [README-ned-settings](arris-cmts/README-ned-settings.md)
@@ -86,7 +86,7 @@
 * cisco-iosxe_nc
   * [README-ned-settings](cisco-iosxe_nc/README-ned-settings.md)
   * [README-rebuild](cisco-iosxe_nc/README-rebuild.md)
-  * [README v1.0.0 2026-04-24](cisco-iosxe_nc/README.md)
+  * [README v1.0.0 2026-12-11](cisco-iosxe_nc/README.md)
 
 * cisco-iosxr
   * [README-ned-settings](cisco-iosxr/README-ned-settings.md)
@@ -185,7 +185,7 @@
   * [README v1.2.2 2026-11-30](huawei-vrp_nc/README.md)
 
 * juniper-junos
-  * [README v4.20.2 2026-12-04](juniper-junos/README.md)
+  * [README v4.20.3 2026-12-11](juniper-junos/README.md)
 
 * juniper-junos_nc
   * [README-ned-settings](juniper-junos_nc/README-ned-settings.md)
