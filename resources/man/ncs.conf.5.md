@@ -1109,6 +1109,25 @@ how they relate to each other.
 > Period of time start attempts are counted in. Period is reset if a
 > command runs for more than period amount of time.
 
+/ncs-config/logs/crash-report/format (default \| binary \| none) \[default\]  
+> The format used for crash reports. The 'default' value writes reports
+> in text format to the console. The 'binary' value writes reports to a
+> binary file and a message to the console; use it when the expected
+> report is large. The 'none' value disables writing crash reports to
+> the console.
+
+/ncs-config/logs/crash-report/max-chars (uint32) \[100000\]  
+> The maximum number of characters in a crash report. A value of 0 means
+> that the report size is unlimited.
+
+/ncs-config/logs/crash-report/dir (string) \[./\]  
+> The directory in which binary crash reports are stored. The directory
+> must exist and be writable by the NCS user. By default reports are
+> stored in the NCS working directory
+
+/ncs-config/logs/crash-report/max-files (uint32) \[5\]  
+> Maximum number of crash report files to retain.
+
 /ncs-config/sort-transactions (boolean) \[true\]  
 > This parameter controls how NCS lists newly created, not yet committed
 > list entries. If this value is set to 'false', NCS will list all new

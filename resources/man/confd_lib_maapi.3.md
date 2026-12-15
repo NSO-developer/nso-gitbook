@@ -4103,7 +4103,12 @@ Set CLI session parameter.
 This function is intended to be called from inside an action callback
 when invoked from the CLI.
 
-*Errors*: CONFD_ERR_MALLOC, CONFD_ERR_OS, CONFD_ERR_NOEXISTS
+If the CLI rejects the value, the function returns CONFD_ERR with
+`confd_errno` set to CONFD_ERR_BADTYPE, and `confd_lasterr()` gives the
+reason.
+
+*Errors*: CONFD_ERR_MALLOC, CONFD_ERR_OS, CONFD_ERR_NOEXISTS,
+CONFD_ERR_BADTYPE
 
     int maapi_set_readonly_mode(
     int sock, int flag);

@@ -1875,6 +1875,38 @@
 
 <details>
 
+<summary>NCS_CRASH_REPORT_ISSUE</summary>
+
+<code>NCS_CRASH_REPORT_ISSUE</code>
+
+* **Severity**  
+  `WARNING`
+* **Description**  
+  Crash report issue
+* **Format String**  
+  `"Crash report issue: ~s"`
+
+</details>
+
+
+<details>
+
+<summary>NCS_CRASH_REPORT_MSG</summary>
+
+<code>NCS_CRASH_REPORT_MSG</code>
+
+* **Severity**  
+  `INFO`
+* **Description**  
+  Crash report message
+* **Format String**  
+  `"Crash report: ~s"`
+
+</details>
+
+
+<details>
+
 <summary>NETCONF_HDR_ERR</summary>
 
 <code>NETCONF_HDR_ERR</code>

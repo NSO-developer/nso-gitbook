@@ -84,12 +84,15 @@ find_cs_node(hkeypath, len) -> Union[CsNode, None]
 
 Utility function which finds the CsNode corresponding to the len first
 elements of the hashed keypath. To make the search consider the full
-keypath leave out the len parameter.
+keypath leave out the len parameter. Returns `None` when len is longer
+than the keypath. Raises `ValueError` when len is less than 1, or when len
+is left out and the keypath is empty, and `TypeError` when the keypath is no
+longer valid, as the keypath of a callback is after the callback returns.
 
 Keyword arguments:
 
-* hkeypath -- a HKeypathRef instance
-* len -- number of elements to return (optional)
+* hkeypath -- a `HKeypathRef` instance
+* len -- number of elements to return, at least 1 (optional)
 
 ### find_cs_node_child
 
@@ -2178,8 +2181,8 @@ LIB_API_VSN = 134612736
 LIB_API_VSN_STR = '08060700'
 LIB_PROTO_VSN = 86
 LIB_PROTO_VSN_STR = '86'
-LIB_VSN = 134613504
-LIB_VSN_STR = '08060a00'
+LIB_VSN = 134613760
+LIB_VSN_STR = '08060b00'
 LISTENER_CLI = 8
 LISTENER_IPC = 1
 LISTENER_NETCONF = 2
