@@ -86,7 +86,7 @@
 * cisco-iosxe_nc
   * [README-ned-settings](cisco-iosxe_nc/README-ned-settings.md)
   * [README-rebuild](cisco-iosxe_nc/README-rebuild.md)
-  * [README v1.0.0 2026-12-11](cisco-iosxe_nc/README.md)
+  * [README v1.0.0 2026-12-14](cisco-iosxe_nc/README.md)
 
 * cisco-iosxr
   * [README-ned-settings](cisco-iosxr/README-ned-settings.md)
@@ -274,7 +274,7 @@
 
 * viptela-vmanage
   * [README-ned-settings](viptela-vmanage/README-ned-settings.md)
-  * [README v1.6.29 2026-03-24](viptela-vmanage/README.md)
+  * [README v1.6.30 2026-12-14](viptela-vmanage/README.md)
 
 * zte-xpon
   * [README-ned-settings](zte-xpon/README-ned-settings.md)
