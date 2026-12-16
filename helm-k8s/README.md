@@ -60,13 +60,13 @@
   +---------------------------+-----------+------------------------------------------------------------------+
   | netsim                    | no        |                                                                  |
   |                           |           |                                                                  |
-  | check-sync                | no        |                                                                  |
+  | check-sync                | yes       |                                                                  |
   |                           |           |                                                                  |
   | partial-sync-from         | no        |                                                                  |
   |                           |           |                                                                  |
   | live-status actions       | yes       |                                                                  |
   |                           |           |                                                                  |
-  | live-status show          | no        |                                                                  |
+  | live-status show          | yes       |                                                                  |
   |                           |           |                                                                  |
   | load-native-config        | no        |                                                                  |
   +---------------------------+-----------+------------------------------------------------------------------+
@@ -490,9 +490,8 @@
 
   Once we have some charts in helm, do a sync-from:
   ```
-  helm chart ned-charts/app1
+  helm chart ned-charts/app1 0.1.0
      registry    https://lpanduru.github.io/charts
-     version     0.1.0
      app_version 1.16.0
      description "A Helm chart for Kubernetes"
      values key-value autoscaling.enabled
@@ -577,7 +576,7 @@
       value []
      !
     !
-    helm chart ned-charts/app2
+    helm chart ned-charts/app2 0.1.0
     .........
 
   ```
@@ -752,8 +751,7 @@
 # 5. Built in live-status actions
 ---------------------------------
 
-  All helm CLI commands can be executed using NED live-status RPC actions.
-  An example of RPC call to list available repositories in helm is the following:
+  Helm commands can be executed using the legacy live-status RPC action:
 
   ```
   admin@ncs(config-device-helm-1)# live-status exec helm repo list
@@ -762,13 +760,179 @@
   ned-charts	https://lpanduru.github.io/charts
   ```
 
-  Note that using the live-status exec helm <command>, any helm command can be executed from the NED.
+  Structured actions are also available under `live-status helm`. The examples
+  below use device `helm-local`, release `h29-check` in namespace `h29-tests`,
+  and the `ned-charts/app1` chart. Output depends on the device and release.
+
+  Execute a Helm command and return its exit code and output:
+
+  ```
+  admin@ncs# devices device helm-local live-status helm exec args [ version --short ]
+  success true
+  exit-code 0
+  output v3.21.0+ge0878d4
+  ```
+
+  Show chart defaults as typed key-value entries. The optional `filter` selects
+  a value path and its descendants:
+
+  ```
+  admin@ncs# devices device helm-local live-status helm show-values repository ned-charts chart app1 version 0.1.0 filter replicaCount
+  success true
+  key-value {
+      key replicaCount
+      value-int 1
+  }
+  ```
+
+  Use `export raw` instead of the default `export structured` to return the
+  chart values as raw YAML. For example, an unavailable chart produces a
+  structured failure:
+
+  ```
+  admin@ncs# devices device helm-local live-status helm show-values repository missing chart app1 version 0.1.0
+  success false
+  error-code chart-not-found
+  message Helm command failed: chart-not-found
+  ```
+
+  Run the chart's tests. This example shows a failed test pod; the result
+  depends on the chart and cluster:
+
+  ```
+  admin@ncs# devices device helm-local live-status helm test namespace h29-tests name h29-check timeout 10
+  success false
+  error-code helm-error
+  message Helm command failed: helm-error
+  test-pod {
+      name h29-check-app1-test-connection
+      phase Failed
+  }
+  ```
+
+  Roll back a release to a revision:
+
+  ```
+  admin@ncs# devices device helm-local live-status helm rollback namespace h29-tests name h29-check revision 1 wait false
+  success true
+  message Rollback completed. The device may now be out of sync with NSO.
+  revision 3
+  status deployed
+  ```
+
+  Rollback changes the device outside NSO configuration and can leave it out
+  of sync. Use `sync-from` to accept the device state or reapply the intended
+  configuration.
+
+  NSO may trace action inputs and outputs separately from the NED's filtered
+  command trace. Do not pass credentials in `exec` arguments or return them in
+  action output when device tracing is enabled.
 
 
 # 6. Built in live-status show
 ------------------------------
 
-  The helm-k9s NED does not support live-status TTL-based data
+  The helm-k8s NED provides TTL-cached live status for Helm and Kubernetes
+  versions and for releases, including releases not present in NSO configuration.
+  The cache lifetime defaults to 30 seconds; data may remain unchanged until the
+  cache expires. Configure it per device, for example:
+
+  ```
+  admin@ncs(config)# devices device helm-local ned-settings helm-k8s live-status time-to-live 60
+  admin@ncs(config)# commit
+  Commit complete.
+  ```
+
+  Display the Helm and Kubernetes versions:
+
+  ```
+  admin@ncs# show devices device helm-local live-status helm versions
+  live-status helm versions helm v3.21.0+ge0878d4
+  live-status helm versions kubernetes v1.33.0
+  ```
+
+  Display releases with `show devices device helm-local live-status helm release`.
+  You do not need to know their keys in advance: press Tab after `release` to
+  discover namespaces, then after a namespace to discover its release names.
+  For example, with releases `apps/alpha`, `apps/beta` and `tools/gamma`
+  (`<TAB>` below means pressing the Tab key):
+
+  ```
+  admin@ncs# show devices device helm-local live-status helm release <TAB>
+  Possible completions:
+    apps    Install complete
+    tools   Install complete
+    |       Output modifiers
+    <cr>
+
+  admin@ncs# show devices device helm-local live-status helm release apps <TAB>
+  Possible completions:
+    alpha   Install complete
+    beta    Install complete
+    |       Output modifiers
+    <cr>
+  ```
+
+  On a cold cache, NedLiveStats invokes the NED automatically, including opening
+  the device connection if needed. The NED discovers namespace/name keys using
+  `helm list` and bulk-populates release details, including the descriptions
+  shown in completion help. No prior `sync-from` or release configuration in NSO
+  is needed. Discovery respects `namespaces allowed-namespace` when configured.
+  Choices are TTL-cached: newly installed or removed releases are reflected on
+  the next query after expiry. An empty release list has no key choices.
+
+  The integration uses nedcom's native JSON callback (`ned-show-method`), rather
+  than an RPL parser; NedLiveStats passes the discovered keys to NSO in either case.
+  To display a selected release, use its namespace and name:
+
+  ```
+  admin@ncs# show devices device helm-local live-status helm release h29-tests h29-check
+  live-status helm release h29-tests h29-check
+   revision      3
+   status        deployed
+   description   "Rollback to 1"
+   chart         app1
+   chart-version 0.1.0
+   app-version   1.16.0
+   updated       2026-11-26T07:53:16+00:00
+   health        ready
+   history 1
+    status        superseded
+    chart-version 0.1.0
+    updated       2026-11-26T07:52:27.246031+00:00
+    description   "Install complete"
+   history 2
+    status        superseded
+    chart-version 0.1.0
+    updated       2026-11-26T07:52:27.859204+00:00
+    description   "Upgrade complete"
+   history 3
+    status        deployed
+    chart-version 0.1.0
+    updated       2026-11-26T07:53:16.143679+00:00
+    description   "Rollback to 1"
+   resource Deployment h29-tests h29-check-app1
+    ready   1
+    desired 1
+    state   ready
+   pod h29-check-app1-7ffff68948-vtvd6
+    workload         Deployment/h29-check-app1
+    node             kwok-node-4
+    phase            Running
+    ready-containers 1
+    containers       1
+    restarts         0
+   pod h29-check-app1-test-connection
+    workload         Deployment/h29-check-app1
+    node             kwok-node-6
+    phase            Running
+    ready-containers 1
+    containers       1
+    restarts         0
+  ```
+
+  Resource and pod details require a Helm version supporting
+  `helm status --show-resources`. Output varies with the release and cluster.
 
 
 # 7. Limitations

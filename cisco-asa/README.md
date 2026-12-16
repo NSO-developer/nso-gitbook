@@ -393,7 +393,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings cisco-asa logger \
+     admin@ncs(config)# devices global-settings ned-settings cisco-asa logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -1008,7 +1008,6 @@ admin@ncs(config)# commit
   ```
 
 
-
 # 11. object-group dependency problems
 -------------------------------------
 
@@ -1051,6 +1050,7 @@ admin@ncs(config)# commit
 
   Setup connection (A):
 
+```text
    # devices device cisco0 address <proxy address>
    # devices device cisco0 port <proxy port>
    # devices device cisco0 device-type cli protocol <proxy proto - telnet or ssh>
@@ -1092,6 +1092,7 @@ admin@ncs(config)# commit
 
    # commit
    # devices disconnect
+```
 
 
 # 13. When connecting to a terminal server

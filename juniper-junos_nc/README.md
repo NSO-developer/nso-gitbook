@@ -63,6 +63,10 @@
   13. Run arbitrary commands on device
   14. Migrating from juniper-junos to the juniper-junos_nc generic NED
   15. Using the JunOS Specific Feature: Deactivating Configuration
+  16. Managing Undocumented JunOS Configuration
+      16.1 How the NED Handles Undocumented Nodes
+      16.2 Limitations
+      16.3 Supported Nodes and Feature Requests
   ```
 
 
@@ -2616,3 +2620,61 @@ paths {
 **Note regarding NSO CLI compatibility:**
 
 In NSO versions earlier than 7.0, use the internal RPCs described above to manage the Junos activation state. The native NSO CLI `activate` and `deactivate` commands cannot pass these operations to the NED.
+
+
+# 16. Managing Undocumented JunOS Configuration
+
+Juniper JunOS has hidden configuration statements that can appear inside an
+`<undocumented>` element in JunOS XML. Juniper's device YANG models omit
+these nodes. To operate, the `juniper-junos_nc` NED depends on the JunOS
+YANG models and requires the device to have both `rfc-compliant` and
+`yang-compliant` enabled under `system services netconf`.
+With `yang-compliant` enabled, JunOS omits `<undocumented>` elements from
+NETCONF `<get-config>` replies. See the [JunOS `yang-compliant` reference](https://networkingdocs.hpe.com/documentation/us/en/software/junos/cli-reference/topics/ref/statement/yang-compliant-edit-system-services-netconf.html).
+
+Testing showed that JunOS can accept NETCONF edits for some undocumented
+statements with both compliance settings enabled. Juniper classifies these
+statements as unsupported. See [Juniper's NETCONF documentation](https://networkingdocs.hpe.com/documentation/us/en/software/junos/netconf/topics/task/netconf-requesting-configuration-information.html).
+
+In this mode, the statements are effectively write-only over NETCONF.
+Even after a successful edit and commit, `<get-config>` omits them.
+The only way to verify the undocumented configuration on the device is
+through the JunOS CLI.
+
+The `juniper-junos_nc` NED provides limited support for managing selected
+undocumented configuration nodes.
+
+## 16.1 How the NED Handles Undocumented Nodes
+
+1. Before YANG compilation, the NED build uses `schypp` to add selected
+   `undocumented` nodes to the JunOS YANG models and mark them with the
+   `hidden-config` annotation.
+2. When NSO writes one of these nodes, the NED updates its per-device cache
+   before sending the NETCONF edit. The NED persists this cache in the
+   operational CDB (`cdb-oper`).
+3. During `sync-from` and other configuration reads, the NED combines the
+   cached values with the configuration returned by the device before passing
+   it to NSO. NSO sees the resulting values as part of the device configuration.
+
+## 16.2 Limitations
+
+This is best-effort support. The cached values reflect changes made through NSO
+and cannot confirm the current state on the device.
+
+- NSO cannot import undocumented configuration that already exists on the
+  device. Configure the node through NSO to populate the cache.
+- NSO cannot detect out-of-band additions, changes, or deletions of these nodes.
+  A `sync-from` can therefore show stale cached values.
+
+<u>Avoid using undocumented nodes in NSO services wherever possible.</u>
+
+## 16.3 Supported Nodes and Feature Requests
+
+The package file [`src/add-undocumented.schypp`](src/add-undocumented.schypp)
+lists the undocumented nodes the NED can add to the schema. Availability
+depends on the JunOS YANG modules used to build the package.
+
+To request support for another node, open a feature request with the Cisco NSO
+NED team as described in [chapter 8](#8-how-to-report-ned-issues-and-feature-requests).
+Include the full schema path to the node in XPath format. The team needs that
+path to locate the node in the JunOS schema.

@@ -36,22 +36,14 @@
   ```
   1. ned-settings helm-k8s
   2. logger
+  3. config
+     3.1. namespace
+  4. live-status
   ```
 
 
 # 1. ned-settings helm-k8s
 --------------------------
-
-    - config local-charts-folder <path>
-
-      Optional directory on the Helm host containing chart directories or `.tgz`
-      archives. Discovered charts use the `local/` prefix.
-
-      Sync-from also works when no repositories or local charts are available.
-      If a release's source cannot be identified, its chart is recorded by
-      its bare name and version, without a corresponding discovered chart.
-      Configure the source and select the discovered chart before installing
-      or upgrading that release.
 
 
 # 2. ned-settings helm-k8s logger
@@ -72,13 +64,59 @@
 
       debug    - debug.
 
-      Discovery logs include release and chart metadata and the structure of
-      chart values. Credential-like fields and unrecognised string values are
-      masked; repository URLs show only their scheme, host and port.
-
 
     - logger java <true|false> (default true)
 
       Toggle logs to be added to ncs-java-vm.log.
+
+
+# 3. ned-settings helm-k8s config
+---------------------------------
+
+  Settings for reading Helm configuration.
+
+
+    - config local-charts-folder <string>
+
+      Directory containing unpacked Helm charts and/or packaged .tgz charts.
+      Different versions of a chart are listed separately. Unreadable charts and
+      duplicate copies of the same name and version are skipped with a warning.
+      When unset, only configured Helm repositories are read.
+
+
+## 3.1. ned-settings helm-k8s config namespace
+----------------------------------------------
+
+  Limits release discovery to the named namespaces, including live status.
+  With no entries, the NED uses the deprecated allowed-namespaces setting
+  if configured, or discovers releases across all namespaces otherwise.
+
+    - config namespace <name> <selectors>
+
+      - name <string>
+
+        Namespace to pass to Helm. A namespace with no selectors includes
+        all its releases.
+
+      - selectors <string> (default )
+
+        Helm label requirements for releases in this namespace. The NED
+        combines nonempty entries with commas so a release must match all
+        requirements. For example, nso.cisco.com/owner=nso together with
+        nso.cisco.com/source=local selects locally sourced NED releases.
+        An empty list applies no label filter. Selectors apply to sync-from
+        deployment discovery. Live status uses the namespace allowlist
+        alone. Helm evaluates labels already present on the release.
+        The NED sets owner=nso and source=local or source=repo when it
+        installs or upgrades a release
+
+
+# 4. ned-settings helm-k8s live-status
+--------------------------------------
+
+
+    - live-status time-to-live <uint32> (default 30)
+
+      Live-status cache lifetime in seconds.
 
 

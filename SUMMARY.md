@@ -18,7 +18,7 @@
 
 * accedian-spp
   * [README-ned-settings](accedian-spp/README-ned-settings.md)
-  * [README v1.7.5 2026-11-27](accedian-spp/README.md)
+  * [README v1.7.5.1 2026-12-15](accedian-spp/README.md)
 
 * adtran-aos_nc
   * [README-ned-settings](adtran-aos_nc/README-ned-settings.md)
@@ -64,7 +64,7 @@
 
 * cisco-asa
   * [README-ned-settings](cisco-asa/README-ned-settings.md)
-  * [README v6.18.37 2026-11-03](cisco-asa/README.md)
+  * [README v6.18.38 2026-12-15](cisco-asa/README.md)
 
 * cisco-cnc_rc
   * [README-ned-settings](cisco-cnc_rc/README-ned-settings.md)
@@ -86,11 +86,11 @@
 * cisco-iosxe_nc
   * [README-ned-settings](cisco-iosxe_nc/README-ned-settings.md)
   * [README-rebuild](cisco-iosxe_nc/README-rebuild.md)
-  * [README v1.0.0 2026-12-14](cisco-iosxe_nc/README.md)
+  * [README v1.0.0 2026-12-15](cisco-iosxe_nc/README.md)
 
 * cisco-iosxr
   * [README-ned-settings](cisco-iosxr/README-ned-settings.md)
-  * [README v7.77.17 2026-12-03](cisco-iosxr/README.md)
+  * [README v7.77.18 2026-12-15](cisco-iosxr/README.md)
 
 * cisco-iosxr_gnmi
   * [README-ned-settings](cisco-iosxr_gnmi/README-ned-settings.md)
