@@ -103,7 +103,7 @@
   * [README v1.1.7 2026-12-02](cisco-iosxr_nc/README.md)
 
 * cisco-iosxr_netconf
-  * [README v26.2.1 2026-10-14](cisco-iosxr_netconf/README.md)
+  * [README v26.3.1 2026-12-17](cisco-iosxr_netconf/README.md)
 
 * cisco-nx
   * [README-ned-settings](cisco-nx/README-ned-settings.md)
@@ -177,7 +177,7 @@
 
 * huawei-vrp
   * [README-ned-settings](huawei-vrp/README-ned-settings.md)
-  * [README v6.89.1 2026-12-10](huawei-vrp/README.md)
+  * [README v6.89.2 2026-12-17](huawei-vrp/README.md)
 
 * huawei-vrp_nc
   * [README-ned-settings](huawei-vrp_nc/README-ned-settings.md)
@@ -190,7 +190,7 @@
 * juniper-junos_nc
   * [README-ned-settings](juniper-junos_nc/README-ned-settings.md)
   * [README-rebuild](juniper-junos_nc/README-rebuild.md)
-  * [README v1.1.39 2026-12-10](juniper-junos_nc/README.md)
+  * [README v1.1.40 2026-12-17](juniper-junos_nc/README.md)
 
 * mrv-masteros
   * [README-ned-settings](mrv-masteros/README-ned-settings.md)
@@ -204,7 +204,7 @@
 * nokia-sros_nc
   * [README-ned-settings](nokia-sros_nc/README-ned-settings.md)
   * [README-rebuild](nokia-sros_nc/README-rebuild.md)
-  * [README v1.0.37 2026-11-05](nokia-sros_nc/README.md)
+  * [README v1.0.38 2026-12-17](nokia-sros_nc/README.md)
 
 * onf-tapi_rc
   * [README-ned-settings](onf-tapi_rc/README-ned-settings.md)

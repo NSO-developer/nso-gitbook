@@ -48,21 +48,16 @@
 
   This document describes the nokia-sros_nc NED.
 
-  IMPORTANT:
-  This NED is delivered without any of the device YANG models bundled to the NED package.
+  **IMPORTANT:**
 
-  It is required to download the YANG files separately and rebuild the NED package before the NED is
-  fully operational. See the README-rebuild.md for further information.
+  This NED is delivered as a skeleton package and does **not** include bundled device YANG models. You must download the required YANG files separately and rebuild the package before the NED is fully operational. Please refer to `README-rebuild.md` for detailed instructions.
 
-  In summary, the below steps are needed to have a fully functioning NED:
-
-  ```
-  1.  Compile the empty package and load it into NSO
-  2a. Connect to device and fetch yang modules (if yang available on device or in git repository)
-  2b. Copy vendor yang directly into src/yang (if yang is available elsewhere)
-  3.  Verify yang, potentially fixing any issues
-  4.  Re-Compile package (i.e. in NSO), and do packages reload
-  ```
+  Summary of Deployment Procedure:
+  	1.	**Extract:** Unpack the provided NED source package into your local directory.
+  	2.	**Acquire YANG:**
+  		 - Option A: Connect to the device and retrieve the YANG modules directly.
+  		 - Option B: Copy the vendor-provided YANG files into the src/yang directory.
+  	3.	**Rebuild & Verify:** Compile the package using either the built-in NSO/NED build tools or `make`. Once completed, perform a packages reload in NSO to activate the updated NED.
 
   Additional README files bundled with this NED package
   ```
@@ -181,17 +176,18 @@
   > export NSO_RUNDIR=~/nso-lab-rundir
   ```
 
-  **IMPORTANT**:
+  **IMPORTANT:**
 
-  This NED is delivered as an “empty” package, i.e without any device YANG models bundled.
-  It must be rebuilt with the device YANG models to become operational.
+  This NED is delivered as a "skeleton" package that does not include bundled device YANG models. It must be rebuilt with the appropriate YANG models before it can be used.
 
-  The procedure to rebuild the empty NED (described in the README-rebuild.md) shall typically
-  be done in a lab environment. For this step a “local install” of the NED shall be used.
-  It is not suitable to use “system install” here since it is intended for production systems only.
+  **Rebuild Procedure:**
+   - The rebuild process (documented in README-rebuild.md) should be performed in a **lab/local environment**.
+   - Use a **local install** of the NED for the build process; do not use a "system install" as those are intended for production deployments.
+   - The NED package must be **extracted into a directory structure** prior to the build. Attempting to install the raw tarball directly will not succeed.
 
-  Once this NED has been rebuilt with the device YANG and exported to one or many
-  separate tar.gz customized NED packages, a “system installation” can be used on them.
+
+  **Deployment:**
+  Once the NED has been rebuilt and exported as one or more customized .tar.gz packages, these resulting artifacts can be deployed using standard "system install" methods in your NSO environment.
 
 
 ### 1.2.1 Local install
@@ -413,7 +409,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings nokia-sros_nc logger \
+     admin@ncs(config)# devices global-settings ned-settings nokia-sros_nc logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -545,6 +541,15 @@ admin@ncs(config)# commit
 
 # 5. Built in RPC actions
 ---------------------------------
+
+  The RPCs listed below are NED internal RPCs, built into the NED itself. The
+  device YANG models that the NED is built with may define additional device RPCs,
+  which are also available under /devices/device/rpc. To list all RPCs available
+  for a device, use the NSO CLI:
+
+  ```
+  # devices device dev-1 rpc ?
+  ```
 
   ## 5.1. rpc add-filter-path
   ---------------------------
@@ -1570,7 +1575,6 @@ admin@ncs(config)# commit
   ```
 
 
-
 # 11. Run Arbitrary Commands on Device
 --------------------------------------
 
@@ -1657,3 +1661,4 @@ To enable MD-CLI dry-run output, configure the following NED setting:
                  /configure port 1/1/1 description EXAMPLE
     }
 }
+```
