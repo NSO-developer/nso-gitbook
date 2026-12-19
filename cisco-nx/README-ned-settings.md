@@ -233,6 +233,12 @@
       (re)connect.
 
 
+    - connection terminal disable-color <true|false> (default false)
+
+      Always send 'no terminal color' in case the automatic terminal color disabling is not
+      triggered.
+
+
 ## 2.1. ned-settings cisco-nx connection ssl
 --------------------------------------------
 

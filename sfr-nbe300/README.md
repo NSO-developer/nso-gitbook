@@ -371,7 +371,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings sfr-nbe300 logger \
+     admin@ncs(config)# devices global-settings ned-settings sfr-nbe300 logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -841,7 +841,6 @@ admin@ncs(config)# commit
   ```
 
 
-
 # 11. How to configure additional config warning exceptions
 ----------------------------------------------------------
 
@@ -1001,3 +1000,9 @@ In case encrypted values are present at sync-from, and the 'sip-authentication' 
 corresponding element set in the 'secrets' table in oper data, then the rollback operation will be performed using the following command:  
 encrypted sip-authentication 7tIVZ+GABbpVtikPJ0yuIJNFsSRQsAwTzOCVJSpe4IE=.  
 This is to preserve the value set before for the 'sip-authentication' element.
+
+To store SIP authentication secrets encrypted in NSO, rebuild from the NED package root with:
+
+```
+NEDCOM_SECRET_TYPE="tailf:aes-cfb-128-encrypted-string" make -C src clean all
+```

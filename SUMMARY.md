@@ -35,7 +35,7 @@
 
 * alu-sr
   * [README-ned-settings](alu-sr/README-ned-settings.md)
-  * [README v8.76 2026-12-10](alu-sr/README.md)
+  * [README v8.76.1 2026-12-18](alu-sr/README.md)
 
 * arista-dcs
   * [README-ned-settings](arista-dcs/README-ned-settings.md)
@@ -60,7 +60,7 @@
 
 * cisco-apicdc
   * [README-ned-settings](cisco-apicdc/README-ned-settings.md)
-  * [README v3.22.5 2026-09-30](cisco-apicdc/README.md)
+  * [README v3.22.6 2026-12-18](cisco-apicdc/README.md)
 
 * cisco-asa
   * [README-ned-settings](cisco-asa/README-ned-settings.md)
@@ -81,7 +81,7 @@
 
 * cisco-ios
   * [README-ned-settings](cisco-ios/README-ned-settings.md)
-  * [README v6.116.6 2026-12-03](cisco-ios/README.md)
+  * [README v6.116.7 2026-12-18](cisco-ios/README.md)
 
 * cisco-iosxe_nc
   * [README-ned-settings](cisco-iosxe_nc/README-ned-settings.md)
@@ -107,7 +107,7 @@
 
 * cisco-nx
   * [README-ned-settings](cisco-nx/README-ned-settings.md)
-  * [README v5.38.4 2026-11-19](cisco-nx/README.md)
+  * [README v5.38.5 2026-12-18](cisco-nx/README.md)
 
 * cisco-nx_nc
   * [README-ned-settings](cisco-nx_nc/README-ned-settings.md)
@@ -182,10 +182,10 @@
 * huawei-vrp_nc
   * [README-ned-settings](huawei-vrp_nc/README-ned-settings.md)
   * [README-rebuild](huawei-vrp_nc/README-rebuild.md)
-  * [README v1.2.2 2026-11-30](huawei-vrp_nc/README.md)
+  * [README v1.2.3 2026-12-18](huawei-vrp_nc/README.md)
 
 * juniper-junos
-  * [README v4.20.3 2026-12-11](juniper-junos/README.md)
+  * [README v4.20.4 2026-12-18](juniper-junos/README.md)
 
 * juniper-junos_nc
   * [README-ned-settings](juniper-junos_nc/README-ned-settings.md)
@@ -225,7 +225,7 @@
 
 * paloalto-panos_cli
   * [README-ned-settings](paloalto-panos_cli/README-ned-settings.md)
-  * [README v4.12.4 2026-12-03](paloalto-panos_cli/README.md)
+  * [README v4.12.4.1 2026-12-18](paloalto-panos_cli/README.md)
 
 * rad-vx
   * [README-ned-settings](rad-vx/README-ned-settings.md)
@@ -282,5 +282,5 @@
 
 * zte-zxros
   * [README-ned-settings](zte-zxros/README-ned-settings.md)
-  * [README v1.6.5 2026-11-17](zte-zxros/README.md)
+  * [README v1.6.6 2026-12-18](zte-zxros/README.md)
 
