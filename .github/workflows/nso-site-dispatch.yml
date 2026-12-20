@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - '6.*'
+      - '7.*'
       - docs-home
       - resources
       - neds
