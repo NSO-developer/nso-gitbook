@@ -201,6 +201,11 @@
   controls various aspects of the sync-from operation.
 
 
+    - sync-from streaming-enabled <true|false> (default false)
+
+      Stream the export through the XML parser and load one ManagedElement at a time.
+
+
 ## 6.1. ned-settings ericsson-enm sync-from filter
 --------------------------------------------------
 
