@@ -97,6 +97,11 @@
   +---------------------------+-----------------+--------+---------------------------------------------------+
   ```
 
+  NOTE: The NED is not limited to the versions and models listed above and may support additional
+  versions or models. Please try the NED with your target version and model. To request support for
+  additional configuration features or use cases, contact Cisco Support and follow the process
+  described in Section 8.
+
 
 ## 1.1 Extract the NED package
 ------------------------------
@@ -495,7 +500,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings f5-bigip logger \
+     admin@ncs(config)# devices global-settings ned-settings f5-bigip logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -747,17 +752,17 @@ admin@ncs(config)# commit
 
   **Output:**
   ```
-  result
-  cli version {
-      active 12.0.0
-      latest 12.0.0
-      supported { 11.5.0 11.5.1 11.5.2 11.5.3 11.6.0 12.0.0 }
-  }
+    result
+    cli version {
+        active 12.0.0
+        latest 12.0.0
+        supported { 11.5.0 11.5.1 11.5.2 11.5.3 11.6.0 12.0.0 }
+    }
   ```
 
   **Multiple Commands:**
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions show args "/sys version ; running-config /ltm virtual"
+    admin@ncs> request devices device <device-name> live-status bigip-actions show args "/sys version ; running-config /ltm virtual"
   ```
 
   ---
@@ -771,9 +776,9 @@ admin@ncs(config)# commit
   - Transfer files from NSO to the F5 device.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions file upload \
-    local-file-path <local-file> \
-    remote-path /var/config/rest/downloads/tmp
+    admin@ncs> request devices device <device-name> live-status bigip-actions file upload \
+      local-file-path <local-file> \
+      remote-path /var/config/rest/downloads/tmp
   ```
 
   ### 5.2.2 Download File
@@ -782,9 +787,9 @@ admin@ncs(config)# commit
   - Transfer files from the F5 device to NSO.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions file download \
-    remote-file-path /<path-to-file>/<file-name> \
-    local-path /home/user
+    admin@ncs> request devices device <device-name> live-status bigip-actions file download \
+      remote-file-path /<path-to-file>/<file-name> \
+      local-path /home/user
   ```
 
   ### 5.2.3 Delete File
@@ -793,8 +798,8 @@ admin@ncs(config)# commit
   - Remove files from the F5 device.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions file delete \
-    remote-file-path /var/config/rest/downloads/tmp/policy.xml
+    admin@ncs> request devices device <device-name> live-status bigip-actions file delete \
+      remote-file-path /var/config/rest/downloads/tmp/policy.xml
   ```
 
   ---
@@ -807,11 +812,11 @@ admin@ncs(config)# commit
   - Install SSL certificates on the device.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions certificate install-sys \
-    crypto cert \
-    certificate-ca-name test.crt \
-    certificate-from from-local-file \
-    certificate-ca-path /config/ssl/ssl.crt/default.crt
+    admin@ncs> request devices device <device-name> live-status bigip-actions certificate install-sys \
+      crypto cert \
+      certificate-ca-name test.crt \
+      certificate-from from-local-file \
+      certificate-ca-path /config/ssl/ssl.crt/default.crt
   ```
 
   ---
@@ -824,7 +829,7 @@ admin@ncs(config)# commit
   - Upload ASM security policy files.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions asm policy upload-policy \
+    admin@ncs> request devices device <device-name> live-status bigip-actions asm policy upload-policy \
     local-policy-file-path <local-policy-file>
   ```
 
@@ -834,30 +839,30 @@ admin@ncs(config)# commit
   - List all available ASM policies.
 
   ```
-  live-status bigip-actions asm policy get-policies
+    live-status bigip-actions asm policy get-policies
   ```
 
   Example output:
   ```
-  policy {
-      name test-policy-name-1
-      id UhAjlT0xpHSO3hqzkOvoqw
-      partition Common
-      policyLink /mgmt/tm/asm/policies/UhAjlT0xpHSO3hqzkOvoqw
-      caseInsensitive true
-      server-technologies {
-          serverTechnologyName Backbone.js
-          serverTechnologyId Wz9l7EGoDYGsgn4SWygh6w
-          serverTechnologyLink /mgmt/tm/asm/server-technologies/_WDnh-M5Q4gtCQXPkCarEA
-      }
-      server-technologies {
-          serverTechnologyName AngularJS
-          serverTechnologyId jWZbH0buXdW9X5zjVI4igw
-          serverTechnologyLink /mgmt/tm/asm/server-technologies/USn59IEHV_bwz3NWdesFQQ
-      }
-      ...
-  }
-  result successful
+    policy {
+        name test-policy-name-1
+        id UhAjlT0xpHSO3hqzkOvoqw
+        partition Common
+        policyLink /mgmt/tm/asm/policies/UhAjlT0xpHSO3hqzkOvoqw
+        caseInsensitive true
+        server-technologies {
+            serverTechnologyName Backbone.js
+            serverTechnologyId Wz9l7EGoDYGsgn4SWygh6w
+            serverTechnologyLink /mgmt/tm/asm/server-technologies/_WDnh-M5Q4gtCQXPkCarEA
+        }
+        server-technologies {
+            serverTechnologyName AngularJS
+            serverTechnologyId jWZbH0buXdW9X5zjVI4igw
+            serverTechnologyLink /mgmt/tm/asm/server-technologies/USn59IEHV_bwz3NWdesFQQ
+        }
+        ...
+    }
+    result successful
   ```
 
   ---
@@ -865,12 +870,12 @@ admin@ncs(config)# commit
 
   ## Available sub-actions
   ```
-  live-status bigip-actions asm policy server-technologies-task action
-  Possible completions:
-    delete-task                Delete the apply-server-technologies task
-    get-task-status            Get status of the apply-server-technologies task
-    list-server-technologies   List all server technologies configured on the device
-    run-task                   Run apply-server-technologies task for a policy
+    live-status bigip-actions asm policy server-technologies-task action
+    Possible completions:
+      delete-task                Delete the apply-server-technologies task
+      get-task-status            Get status of the apply-server-technologies task
+      list-server-technologies   List all server technologies configured on the device
+      run-task                   Run apply-server-technologies task for a policy
   ```
 
   ## Run apply-server-technologies task
@@ -880,52 +885,52 @@ admin@ncs(config)# commit
 
   - Example run:
     ```
-    live-status bigip-actions asm policy server-technologies-task action run-task policy-id UhAjlT0xpHSO3hqzkOvoqw server-technology-ids [ USn59IEHV_bwz3NWdesFQQ rmJS-0tJyICXEV_B5PrXCQ ng2oQ44eOKHDD0t2znO43Q ]
+      live-status bigip-actions asm policy server-technologies-task action run-task policy-id UhAjlT0xpHSO3hqzkOvoqw server-technology-ids [ USn59IEHV_bwz3NWdesFQQ rmJS-0tJyICXEV_B5PrXCQ ng2oQ44eOKHDD0t2znO43Q ]
     ```
 
     Output:
     ```
-    http-status 201
-    task-id GcmCff51B8-R46hYdSvKHg
-    status NEW
-    task-link /mgmt/tm/asm/tasks/apply-server-technologies/GcmCff51B8-R46hYdSvKHg
-    start-time 2026-05-18T19:59:07Z
+      http-status 201
+      task-id GcmCff51B8-R46hYdSvKHg
+      status NEW
+      task-link /mgmt/tm/asm/tasks/apply-server-technologies/GcmCff51B8-R46hYdSvKHg
+      start-time 2026-05-18T19:59:07Z
     ```
 
   ## Get task status
     ```
-    live-status bigip-actions asm policy server-technologies-task action get-task-status task-id GcmCff51B8-R46hYdSvKHg
+      live-status bigip-actions asm policy server-technologies-task action get-task-status task-id GcmCff51B8-R46hYdSvKHg
     ```
 
   Output:
     ```
-    http-status 200
-    task-id GcmCff51B8-R46hYdSvKHg
-    status COMPLETED
-    task-link /mgmt/tm/asm/tasks/apply-server-technologies/GcmCff51B8-R46hYdSvKHg
-    start-time 2026-05-18T19:59:07Z
-    end-time 2026-05-18T19:59:08Z
+      http-status 200
+      task-id GcmCff51B8-R46hYdSvKHg
+      status COMPLETED
+      task-link /mgmt/tm/asm/tasks/apply-server-technologies/GcmCff51B8-R46hYdSvKHg
+      start-time 2026-05-18T19:59:07Z
+      end-time 2026-05-18T19:59:08Z
     ```
 
   ## Delete task
     ```
-    live-status bigip-actions asm policy server-technologies-task action delete-task task-id ddw2BwX2Li-AG8EMSkcS-A
+      live-status bigip-actions asm policy server-technologies-task action delete-task task-id ddw2BwX2Li-AG8EMSkcS-A
     ```
 
   Output (success):
   ```
-  http-status 200
-  task-id ddw2BwX2Li-AG8EMSkcS-A
-  status COMPLETED
-  task-link /mgmt/tm/asm/tasks/apply-server-technologies/ddw2BwX2Li-AG8EMSkcS-A
-  start-time 2026-05-18T19:51:26Z
-  end-time 2026-05-18T19:51:26Z
+    http-status 200
+    task-id ddw2BwX2Li-AG8EMSkcS-A
+    status COMPLETED
+    task-link /mgmt/tm/asm/tasks/apply-server-technologies/ddw2BwX2Li-AG8EMSkcS-A
+    start-time 2026-05-18T19:51:26Z
+    end-time 2026-05-18T19:51:26Z
   ```
 
   Output (already deleted):
   ```
-  http-status 404
-  errors Could not get the Apply Server Technologies Task, No matching record was found.
+    http-status 404
+    errors Could not get the Apply Server Technologies Task, No matching record was found.
   ```
 
   ---
@@ -936,8 +941,8 @@ admin@ncs(config)# commit
   - Apply an ASM policy to the system.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions asm policy apply-policy \
-    policy-id U1Z-9m6gv53xAOM592TY0Q
+    admin@ncs> request devices device <device-name> live-status bigip-actions asm policy apply-policy \
+      policy-id U1Z-9m6gv53xAOM592TY0Q
   ```
 
   ### 5.4.4 Import Policy
@@ -946,9 +951,9 @@ admin@ncs(config)# commit
   - Import ASM policy from file.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions asm policy import-policy \
-    filename sec_policy_file.xml \
-    name newTestPolicy
+    admin@ncs> request devices device <device-name> live-status bigip-actions asm policy import-policy \
+      filename sec_policy_file.xml \
+      name newTestPolicy
   ```
 
   ### 5.4.5 Export Policy
@@ -957,10 +962,10 @@ admin@ncs(config)# commit
   - Export ASM policy to file.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions asm policy export-policy \
-    filename exported_file.xml \
-    minimal true \
-    policy-id U1Z-9m6gv53xAOM592TY0Q
+    admin@ncs> request devices device <device-name> live-status bigip-actions asm policy export-policy \
+      filename exported_file.xml \
+      minimal true \
+      policy-id U1Z-9m6gv53xAOM592TY0Q
   ```
 
   ### 5.4.6 Download Policy
@@ -969,9 +974,9 @@ admin@ncs(config)# commit
   - Download exported ASM policy file.
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions asm policy download-policy \
-    filename exported_file.xml \
-    local-directory <local-dir>
+    admin@ncs> request devices device <device-name> live-status bigip-actions asm policy download-policy \
+      filename exported_file.xml \
+      local-directory <local-dir>
   ```
 
   ---
@@ -986,10 +991,10 @@ admin@ncs(config)# commit
 
   **Example: Change Root Password**
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions outside-tmsh-prompts \
-    call { send "tmsh modify auth password root" prompt ".*new password:" } \
-    call { send "PASS2" prompt ".*confirm password:" } \
-    call { send "PASS2" prompt ".*#.*"}
+    admin@ncs> request devices device <device-name> live-status bigip-actions outside-tmsh-prompts \
+      call { send "tmsh modify auth password root" prompt ".*new password:" } \
+      call { send "PASS2" prompt ".*confirm password:" } \
+      call { send "PASS2" prompt ".*#.*"}
   ```
 
   ### 5.5.2 `exec-rest-call` - REST API Calls
@@ -998,7 +1003,7 @@ admin@ncs(config)# commit
   - Execute REST API calls directly against the F5 device.
 
 
-  ```
+  ```cli
     # live-status bigip-actions exec-rest-call ?            
     Possible completions:
       body           Request body for the rest call, required for POST and PATCH methods
@@ -1009,8 +1014,8 @@ admin@ncs(config)# commit
 
 
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions execute-rest-call \
-    url /mgmt/tm/cm/traffic-group/traffic-group-1/stats?ver=14.1.0
+    admin@ncs> request devices device <device-name> live-status bigip-actions execute-rest-call \
+     url /mgmt/tm/cm/traffic-group/traffic-group-1/stats?ver=14.1.0
   ```
 
   **Prerequisites:**
@@ -1033,7 +1038,7 @@ admin@ncs(config)# commit
 
     #### Using query-params:
     ##### Query parameter section and combine them for the REST API calls
-    - example: `$select=__select_options__&$filter=__filter_options__&$expand=__expand_options__
+    - example: `$select=__select_options__&$filter=__filter_options__&$expand=__expand_options__`
       - Make sure it is quoted so that NSO CLI doesn't trim it > when using it in the CLI
       - Examples of query params, focusing on the policies; Take any parameters of interest and add them in the query filters as needed: 
         - `$select` to include certain params in the response:
@@ -1052,41 +1057,41 @@ admin@ncs(config)# commit
           - `$orderby=name+asc`
 
    ##### Examples of callbacks, replace __parameter-name-or-id__ with targeted info from your env to check it live:
-  ```
+    ```
       # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies"
       # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies/__policy-id__"
       # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies/__policy-id__/server-technologies"
 
       # live-status bigip-actions exec-rest-call url "/mgmt/tm/cm/traffic-group/__traffic-group-name__/stats"
-  ```
+    ```
 
    ##### Add a query into the mix:
 
     ```
-    # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$select=caseInsensitive,id,name,fullPath"
-    # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies/__policy-id__" query-params "$select=caseInsensitive,id,name,fullPath"
-    # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$select=id,name,fullPath,serverTechnologyReference"
-    # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$orderby=name+asc&$select=id,name,fullPath,partition,policy-builder,type,virtualServers"
-    # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$filter=type+eq+%27security%27&$select=id,name,fullPath,partition,virtualServers,enforcementMode&$skip=0&$top=1000"
-  ```
+      # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$select=caseInsensitive,id,name,fullPath"
+      # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies/__policy-id__" query-params "$select=caseInsensitive,id,name,fullPath"
+      # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$select=id,name,fullPath,serverTechnologyReference"
+      # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$orderby=name+asc&$select=id,name,fullPath,partition,policy-builder,type,virtualServers"
+      # live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies" query-params "$filter=type+eq+%27security%27&$select=id,name,fullPath,partition,virtualServers,enforcementMode&$skip=0&$top=1000"
+    ```
 
    ##### Sample output for a query filtering by policy name `ui-policy4-vs1` and providing minimal params name, id, caseInsensitive:
     ```
-    # live-status bigip-actions exec-rest-call method GET url /mgmt/tm/asm/policies query-params $filter=name+eq+ui-policy4-vs1&$select=name,id,caseInsensitive
-  status-code 200
-  result {
-      "kind":"tm:asm:policies:policycollectionstate",
-      "selfLink":"https://localhost/mgmt/tm/asm/policies?$select=name%2Cid%2CcaseInsensitive&ver=16.1.4&$filter=name%20eq%20ui-policy4-vs1",
-      "totalItems":1,
-      "items":[{
-          "kind":"tm:asm:policies:policystate",
-          "selfLink":"https://localhost/mgmt/tm/asm/policies/GNzA3KiwKAV1VQirDpDVHw?ver=16.1.4",
-          "caseInsensitive":false,
-          "name":"ui-policy4-vs1",
-          "id":"GNzA3KiwKAV1VQirDpDVHw"
-      }]
-  }
-  # 
+      # live-status bigip-actions exec-rest-call method GET url /mgmt/tm/asm/policies query-params $filter=name+eq+ui-policy4-vs1&$select=name,id,caseInsensitive
+      status-code 200
+      result {
+          "kind":"tm:asm:policies:policycollectionstate",
+          "selfLink":"https://localhost/mgmt/tm/asm/policies?$select=name%2Cid%2CcaseInsensitive&ver=16.1.4&$filter=name%20eq%20ui-policy4-vs1",
+          "totalItems":1,
+          "items":[{
+              "kind":"tm:asm:policies:policystate",
+              "selfLink":"https://localhost/mgmt/tm/asm/policies/GNzA3KiwKAV1VQirDpDVHw?ver=16.1.4",
+              "caseInsensitive":false,
+              "name":"ui-policy4-vs1",
+              "id":"GNzA3KiwKAV1VQirDpDVHw"
+          }]
+      }
+      # 
     ```
 
   ### 5.5.2.2 Using GET Example on how to read server technologies
@@ -1095,7 +1100,7 @@ admin@ncs(config)# commit
     - `$filter=name+eq+test-with-server-technologies`
     - `$select=name,id,server-technologies`
 
-      ```
+    ```
       # live-status bigip-actions exec-rest-call method GET url /mgmt/tm/asm/policies query-params "$expand=serverTechnologyReference&$filter=name+eq+test-with-server-technologies&$select=name,id,caseInsensitive,server-technologies"
       status-code 200
       result {
@@ -1139,11 +1144,11 @@ admin@ncs(config)# commit
           }]
       }
       # 
-      ```
+    ```
 
   ##### Of course now additional ops can be performed once we get policy id and server tech ids etc. 
 
-    `live-status bigip-actions exec-rest-call method GET url /mgmt/tm/asm/policies/UhAjlT0xpHSO3hqzkOvoqw/server-technologies test-with-server-technologies
+    `live-status bigip-actions exec-rest-call method GET url /mgmt/tm/asm/policies/UhAjlT0xpHSO3hqzkOvoqw/server-technologies test-with-server-technologies`
 
   ### 5.5.2.3 Using PATCH; Example on setting asm policies * caseInsensitive
 
@@ -1152,17 +1157,18 @@ admin@ncs(config)# commit
    - body     is set with escaped json and corresponding desired content: `body "{\"caseInsensitive\":false}"`
    - query-params are also set to minimum necessary to prevent noisy response: `query-params $select=caseInsensitive,id,name,caseInsensitive`
 
-    Example:
-  ```
-      # live-status bigip-actions exec-rest-call method PATCH url /mgmt/tm/asm/policies/KewMWQSLccssEM_bq7m42w body "{\"caseInsensitive\":false}" query-params $select=caseInsensitive,id,name,caseInsensitive
-      status-code 200
-      result {
-          "kind":"tm:asm:policies:policystate",
-          "selfLink":"https://localhost/mgmt/tm/asm/policies/KewMWQSLccssEM_bq7m42w?$select=caseInsensitive%2Cid%2Cname%2CcaseInsensitive&ver=16.1.4",
-          "caseInsensitive":false,
-          "name":"test-with-server-technologies-security-type",
-          "id":"KewMWQSLccssEM_bq7m42w"
-      }
+   Example:
+
+  ```cli
+    # live-status bigip-actions exec-rest-call method PATCH url /mgmt/tm/asm/policies/KewMWQSLccssEM_bq7m42w body "{\"caseInsensitive\":false}" query-params $select=caseInsensitive,id,name,caseInsensitive
+    status-code 200
+    result {
+        "kind":"tm:asm:policies:policystate",
+        "selfLink":"https://localhost/mgmt/tm/asm/policies/KewMWQSLccssEM_bq7m42w?$select=caseInsensitive%2Cid%2Cname%2CcaseInsensitive&ver=16.1.4",
+        "caseInsensitive":false,
+        "name":"test-with-server-technologies-security-type",
+        "id":"KewMWQSLccssEM_bq7m42w"
+    }
   ```
 
   #### Same logic can be extrapolated for POST,DELETE,PATCH,GET. 
@@ -1173,36 +1179,38 @@ admin@ncs(config)# commit
   # exec-rest-call examples (from NSO CLI)
 
   ## Query all policies with selected fields
-  ```
-  live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies?$select=id,name,fullPath,serverTechnologyReference"
+  ```cli
+    live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies?$select=id,name,fullPath,serverTechnologyReference"
   ```
 
   ## Read server technologies attached to a specific policy - by direct id url
-  ```
-  live-status bigip-actions exec-rest-call url /mgmt/tm/asm/policies/UhAjlT0xpHSO3hqzkOvoqw/server-technologies
+  ```cli
+    live-status bigip-actions exec-rest-call url /mgmt/tm/asm/policies/UhAjlT0xpHSO3hqzkOvoqw/server-technologies
   ```
 
   ## Query policies ordered by name with multiple fields
-  ```
-  live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies?$orderby=name+asc&$select=id,name,fullPath,partition,policy-builder,type,virtualServers"
+  ```cli
+    live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies?$orderby=name+asc&$select=id,name,fullPath,partition,policy-builder,type,virtualServers"
   ```
 
   ## Query CM traffic-group stats
-  ```
-  live-status bigip-actions exec-rest-call url "/mgmt/tm/cm/traffic-group/traffic-group-1/stats"
+  ```cli
+    live-status bigip-actions exec-rest-call url "/mgmt/tm/cm/traffic-group/traffic-group-1/stats"
   ```
 
   ## Filter security-type policies with pagination
-  ```
-  live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies?$select=id,name,fullPath,partition,virtualServers,enforcementMode&$skip=0&$top=1000"
+  ```cli
+    live-status bigip-actions exec-rest-call url "/mgmt/tm/asm/policies?$select=id,name,fullPath,partition,virtualServers,enforcementMode&$skip=0&$top=1000"
   ```
 
   ## Get specific policy details
 
   - use _policy_id_ to reference an existing policy :
+
+  ```cli
+    live-status bigip-actions exec-rest-call url /mgmt/tm/asm/policies/_policy_id_?$select=caseInsensitive,id,name,fullPath
   ```
-  live-status bigip-actions exec-rest-call url /mgmt/tm/asm/policies/_policy_id_?$select=caseInsensitive,id,name,fullPath
-  ```
+
   ---
 
 
@@ -1214,19 +1222,19 @@ admin@ncs(config)# commit
 
   **Example: Configure BGP in IMISH Mode**
   ```cli
-  admin@ncs> request devices device <device-name> live-status bigip-actions outside-tmsh-cmds \
-    cmds { key "A" cmd "imish -r 0" prompt ">" } \
-    cmds { key "B" cmd "enable" prompt "#" } \
-    cmds { key "C" cmd "configure terminal" prompt "#" } \
-    cmds { key "D" cmd "router bgp 1" prompt "#" } \
-    cmds { key "E" cmd "neighbor N peer-group" prompt "#" } \
-    cmds { key "F" cmd "neighbor N activate" prompt "#" } \
-    cmds { key "G" cmd "address-family ipv4" prompt "#" } \
-    cmds { key "H" cmd "neighbor N activate" prompt "#" } \
-    cmds { key "I" cmd "exit-address-family" prompt "#" } \
-    cmds { key "J" cmd "exit" prompt "#" } \
-    cmds { key "K" cmd "exit" prompt "#" } \
-    cmds { key "L" cmd "exit" prompt "#" }
+    admin@ncs> request devices device <device-name> live-status bigip-actions outside-tmsh-cmds \
+      cmds { key "A" cmd "imish -r 0" prompt ">" } \
+      cmds { key "B" cmd "enable" prompt "#" } \
+      cmds { key "C" cmd "configure terminal" prompt "#" } \
+      cmds { key "D" cmd "router bgp 1" prompt "#" } \
+      cmds { key "E" cmd "neighbor N peer-group" prompt "#" } \
+      cmds { key "F" cmd "neighbor N activate" prompt "#" } \
+      cmds { key "G" cmd "address-family ipv4" prompt "#" } \
+      cmds { key "H" cmd "neighbor N activate" prompt "#" } \
+      cmds { key "I" cmd "exit-address-family" prompt "#" } \
+      cmds { key "J" cmd "exit" prompt "#" } \
+      cmds { key "K" cmd "exit" prompt "#" } \
+      cmds { key "L" cmd "exit" prompt "#" }
   ```
 
   > **Note:** The key values are for uniqueness only and are not sent to the device.
@@ -2266,8 +2274,6 @@ admin@ncs(config)# commit
   ```
   admin@ncs# packages reload
   ```
-
-
 
 
 

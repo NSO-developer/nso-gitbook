@@ -48,9 +48,10 @@
           3.1.2. regex-include
           3.1.3. inject
      3.2. ssh
-     3.3. keep-alive
-     3.4. tls
-          3.4.1. mutual-tls
+     3.3. tls
+     3.4. keep-alive
+     3.5. tls
+          3.5.1. mutual-tls
   4. proxy
   5. live-status
      5.1. regex-exclude
@@ -446,6 +447,15 @@
   (hello).
 
 
+    - connection netconf-transport <enum> (default ssh)
+
+      Configure the transport protocol to be used for netconf sessions.
+
+      ssh  - Use standard SSH transport.
+
+      tls  - Use TLS transport.
+
+
     - connection grpc port <uint16> (default 50051)
 
       Configure the gRPC interface port used by the device.
@@ -661,7 +671,39 @@
       the server can detect a stale connection.
 
 
-## 3.3. ned-settings juniper-junos_nc connection grpc keep-alive
+## 3.3. ned-settings juniper-junos_nc connection tls
+----------------------------------------------------
+
+  NETCONF over TLS transport and authentication settings.
+
+
+    - tls server accept-any <true|false> (default false)
+
+      Accept any server or trust manager certificate. Setting this to true is unsafe and shall only
+      be used for testing purposes.
+
+
+    - tls server certificate <string>
+
+      Trusted server certificate in PEM format.
+
+
+    - tls client key key-data <string>
+
+      Client private key in PEM format.
+
+
+    - tls client key password <string>
+
+      Password for an encrypted client private key.
+
+
+    - tls client certificate <string>
+
+      Client certificate in PEM format.
+
+
+## 3.4. ned-settings juniper-junos_nc connection grpc keep-alive
 ----------------------------------------------------------------
 
   Connection keep alive settings.
@@ -682,15 +724,15 @@
       Sets the time waiting for read activity after sending a keepalive ping. Value in seconds.
 
 
-## 3.4. ned-settings juniper-junos_nc connection grpc tls
+## 3.5. ned-settings juniper-junos_nc connection grpc tls
 ---------------------------------------------------------
 
-  TLS authentication settings.
+  gNMI TLS authentication settings.
 
 
     - tls enable <true|false> (default false)
 
-      Enable TLS authentication.
+      Enable TLS authentication for gNMI.
 
 
     - tls accept-any <true|false> (default false)
@@ -727,7 +769,7 @@
       Specify names to override authority for. Shall only be used for testing.
 
 
-### 3.4.1. ned-settings juniper-junos_nc connection grpc tls mutual-tls
+### 3.5.1. ned-settings juniper-junos_nc connection grpc tls mutual-tls
 -----------------------------------------------------------------------
 
   Settings related to mTLS.

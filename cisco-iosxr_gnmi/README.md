@@ -177,17 +177,18 @@
   > export NSO_RUNDIR=~/nso-lab-rundir
   ```
 
-  **IMPORTANT**:
+  **IMPORTANT:**
 
-  This NED is delivered as an “empty” package, i.e without any device YANG models bundled.
-  It must be rebuilt with the device YANG models to become operational.
+  This NED is delivered as a "skeleton" package that does not include bundled device YANG models. It must be rebuilt with the appropriate YANG models before it can be used.
 
-  The procedure to rebuild the empty NED (described in the README-rebuild.md) shall typically
-  be done in a lab environment. For this step a “local install” of the NED shall be used.
-  It is not suitable to use “system install” here since it is intended for production systems only.
+  **Rebuild Procedure:**
+   - The rebuild process (documented in README-rebuild.md) should be performed in a **lab/local environment**.
+   - Use a **local install** of the NED for the build process; do not use a "system install" as those are intended for production deployments.
+   - The NED package must be **extracted into a directory structure** prior to the build. Attempting to install the raw tarball directly will not succeed.
 
-  Once this NED has been rebuilt with the device YANG and exported to one or many
-  separate tar.gz customized NED packages, a “system installation” can be used on them.
+
+  **Deployment:**
+  Once the NED has been rebuilt and exported as one or more customized .tar.gz packages, these resulting artifacts can be deployed using standard "system install" methods in your NSO environment.
 
 
 ### 1.2.1 Local install
@@ -477,7 +478,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings cisco-iosxr_gnmi logger \
+     admin@ncs(config)# devices global-settings ned-settings cisco-iosxr_gnmi logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -1359,7 +1360,6 @@
 --------------------------
 
   Check the README-rebuild.md file, chapter 1.3, for more information.
-
 
 
 # 10. Using the NED for Telemetry

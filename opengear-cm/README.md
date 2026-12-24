@@ -395,7 +395,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings opengear-cm logger \
+     admin@ncs(config)# devices global-settings ned-settings opengear-cm logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -1686,5 +1686,4 @@ admin@ncs(config)# commit
   ```
   ERROR: external mfa executable failed <....>
   ```
-
 

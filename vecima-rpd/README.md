@@ -777,7 +777,7 @@
      device instances using this NED package.
 
      ```
-     admin@ncs(config)# devices device global-settings ned-settings vecima-rpd logger \
+     admin@ncs(config)# devices global-settings ned-settings vecima-rpd logger \
                        level [debug | verbose | info | error]
      admin@ncs(config)# commit
      ```
@@ -1057,8 +1057,6 @@ admin@ncs(config)# commit
   ```
   admin@ncs# packages reload
   ```
-
-
 
 
 //9.1 Additional context if any:
